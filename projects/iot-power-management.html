@@ -29,6 +29,7 @@
   <h1>Smart Power Management System</h1>
   <div class="role">IoT Group Project · CT6058 · Group Leader</div>
   <div class="facts"><span>Team of 5</span><span>Group leader</span><span>Cloud MQTT</span><span>Real-time alerts</span></div>
+  <div class="btns"><a class="btn ghost" href="https://github.com/shamilmohamed-net/iot-smart-power-management" target="_blank" rel="noopener">View on GitHub</a></div>
 </div></header>
 <section><div class="wrap content">
 <article>
@@ -43,6 +44,18 @@
 <li><b>Storage and visualisation:</b> InfluxDB v2 stores the time-series data, and Grafana displays live dashboards.</li>
 <li><b>Alerting:</b> a Telegram bot notifies users automatically when readings cross set thresholds.</li>
 </ol>
+<h2>Screenshots</h2>
+<p>Click any screenshot to open it full size.</p>
+<div class="shots">
+<figure><a href="../assets/img/iot/01-wokwi-circuit-simulation.png" target="_blank" rel="noopener"><img src="../assets/img/iot/01-wokwi-circuit-simulation.png" width="945" height="505" loading="lazy" alt="Wokwi simulation of the ESP32 circuit with two potentiometers as power inputs, a buzzer, green and red LEDs, two relay modules and an LCD showing both device readings and NORMAL status"></a><figcaption>ESP32 circuit simulated in Wokwi</figcaption></figure>
+<figure><a href="../assets/img/iot/02-node-red-flow-with-telegram.png" target="_blank" rel="noopener"><img src="../assets/img/iot/02-node-red-flow-with-telegram.png" width="631" height="549" loading="lazy" alt="Node-RED flow where MQTT inputs home/device1 and home/device2 feed two function nodes, which send data to HTTP request nodes and a shared Telegram Alert node, each with a debug output"></a><figcaption>Node-RED flow with HTTP output and Telegram alerts</figcaption></figure>
+<figure><a href="../assets/img/iot/04-influxdb-data-explorer.png" target="_blank" rel="noopener"><img src="../assets/img/iot/04-influxdb-data-explorer.png" width="1429" height="570" loading="lazy" alt="InfluxDB Data Explorer graphing power readings for two devices, with a Flux query on the energy_data_clean bucket grouped by device"></a><figcaption>Power readings queried in InfluxDB</figcaption></figure>
+<figure><a href="../assets/img/iot/05-grafana-dashboard-panel.png" target="_blank" rel="noopener"><img src="../assets/img/iot/05-grafana-dashboard-panel.png" width="1463" height="780" loading="lazy" alt="Grafana time-series panel plotting device1 and device2 power from InfluxDB over the last 15 minutes, refreshing every 5 seconds"></a><figcaption>Live Grafana panel for both devices</figcaption></figure>
+<figure><a href="../assets/img/iot/07-mqtt-explorer-live-messages.png" target="_blank" rel="noopener"><img src="../assets/img/iot/07-mqtt-explorer-live-messages.png" width="1519" height="996" loading="lazy" alt="MQTT Explorer connected to HiveMQ Cloud, showing live JSON messages on the home/device1, home/device2, home/alert and home/status topics"></a><figcaption>Live MQTT messages on HiveMQ Cloud</figcaption></figure>
+<figure><a href="../assets/img/iot/08-lcd-high-load.png" target="_blank" rel="noopener"><img src="../assets/img/iot/08-lcd-high-load.png" width="282" height="160" loading="lazy" alt="LCD reading D1:1695 D2:2337 with the status HIGH LOAD"></a><figcaption>LCD showing a HIGH LOAD warning</figcaption></figure>
+<figure><a href="../assets/img/iot/09-lcd-critical.png" target="_blank" rel="noopener"><img src="../assets/img/iot/09-lcd-critical.png" width="324" height="146" loading="lazy" alt="LCD reading PWR:329.9 with the status CRITICAL"></a><figcaption>LCD showing a CRITICAL warning</figcaption></figure>
+<figure><a href="../assets/img/iot/10-telegram-emergency-alerts.png" target="_blank" rel="noopener"><img src="../assets/img/iot/10-telegram-emergency-alerts.png" width="391" height="436" loading="lazy" alt="Telegram chat with repeated bot messages reading: Smart Power Alert! Device: device2 Status: EMERGENCY Power: 4095"></a><figcaption>Emergency alerts from the Telegram bot</figcaption></figure>
+</div>
 <h2>Security considerations</h2>
 <p>As part of the IoT Systems Security module, the design considered how IoT devices are attacked, including lessons from the Mirai botnet. Key points were using an authenticated cloud broker instead of an open one and separating the device layer from the processing and storage layers.</p>
 <h2>Leadership</h2>
