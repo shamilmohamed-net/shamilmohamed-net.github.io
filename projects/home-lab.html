@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Home Lab | Mohamed Shamil</title>
+<meta name="description" content="Virtualised Kali Linux lab for packet analysis and IDS/IPS testing, exposed securely via Cloudflare Tunnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js"></script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">MOHAMED SHAMIL</a>
+  <div class="nav-right">
+    <ul id="menu">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#certifications">Certifications</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</div></nav>
+<header class="hero small"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
+  <h1>Cybersecurity Home Lab</h1>
+  <div class="role">Personal Lab · Ongoing</div>
+  <div class="facts"><span>Kali Linux</span><span>VMware Workstation</span><span>Packet analysis</span><span>Secure remote access</span></div>
+</div></header>
+<section><div class="wrap content">
+<article>
+<h2>Overview</h2>
+<p>A personal lab where I practise network security safely, away from production systems. It runs Kali Linux in a virtual machine for packet capture and analysis, and hosts my IDS/IPS dashboard for testing detection in a controlled environment.</p>
+<div class="diagram"><svg viewBox="0 0 640 220" role="img" aria-label="Lab setup"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs><rect x="10" y="15" width="400" height="190" rx="12" fill="none" stroke="#1b2a5c" stroke-dasharray="5 4" class="ln"/><text class="lbl" x="210" y="37" text-anchor="middle" font-size="11" fill="#5b6475">Host PC — VMware Workstation</text><rect x="30" y="60" width="160" height="46" rx="7" fill="#1b2a5c" stroke="#1b2a5c"/><text x="110.0" y="87.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Kali Linux VM</text><rect class="box" x="230" y="60" width="160" height="46" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="310.0" y="80.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">IDS/IPS Dashboard</text><text class="lbl" x="310.0" y="94.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Flask + scikit-learn</text><rect class="box" x="30" y="135" width="360" height="46" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="210.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Packet capture — Npcap / Wireshark / Scapy</text><rect class="box" x="470" y="60" width="150" height="46" rx="7" fill="#fff" stroke="#f59e0b"/><text x="545.0" y="87.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b45309">Cloudflare Tunnel</text><rect class="box" x="470" y="140" width="150" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="545.0" y="164.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Remote browser</text><g class="ln" stroke="#1b2a5c" stroke-width="1.7" fill="none" marker-end="url(#ah)"><path d="M110 106 V133"/><path d="M310 106 V133"/><path d="M390 83 H468"/><path d="M545 106 V138"/></g></svg><div class="cap">Lab setup</div></div>
+<h2>Setup</h2>
+<ul>
+<li><b>Virtualisation:</b> Kali Linux on VMware Workstation, keeping lab activity isolated from the host system</li>
+<li><b>Packet capture:</b> Npcap on Windows with Wireshark and Scapy for live capture and analysis</li>
+<li><b>Detection testing:</b> a Flask and scikit-learn IDS/IPS dashboard running locally</li>
+<li><b>Secure remote access:</b> Cloudflare Tunnel publishes the dashboard without opening any inbound ports on my router</li>
+</ul>
+<h2>Challenges solved</h2>
+<ul>
+<li>Packet capture needs administrator privileges, so I learned how Windows permissions affect network tools</li>
+<li>I chose Cloudflare Tunnel over port forwarding so the lab is never directly exposed to the internet</li>
+</ul>
+<h2>What's next</h2>
+<p>I'm expanding the lab with practice for the CCNA, and plan to add hands-on work with tools such as Nmap and platforms such as TryHackMe.</p>
+<div class="next-prev"><a class="btn outline" href="aws-site-to-site-vpn.html">← AWS Site-to-Site VPN Deployment</a><span></span></div>
+</article>
+<aside><div class="card">
+  <h3>Technologies</h3>
+  <div class="tags"><span class="tag">Kali Linux</span><span class="tag">VMware Workstation</span><span class="tag">Wireshark</span><span class="tag">Scapy</span><span class="tag">Npcap</span><span class="tag">Flask</span><span class="tag">Cloudflare Tunnel</span></div>
+  <h3>My role</h3>
+  <p style="font-size:.9rem">Built and maintain the lab myself to practise security skills outside coursework.</p>
+  
+</div></aside>
+</div></section>
+<footer>© <span id="year">2026</span> Mohamed Shamil · <a href="../index.html">Back to home</a></footer>
+</body>
+</html>

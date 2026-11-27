@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Predictive Threat Intelligence Platform | Mohamed Shamil</title>
+<meta name="description" content="Real-time ML intrusion detection and prevention platform for banking and IT environments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js"></script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">MOHAMED SHAMIL</a>
+  <div class="nav-right">
+    <ul id="menu">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#certifications">Certifications</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</div></nav>
+<header class="hero small"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
+  <h1>AI-Powered Predictive Threat Intelligence Platform</h1>
+  <div class="role">Final-Year Dissertation · BEng (Hons) Computer Networking &amp; Cloud Security</div>
+  <div class="facts"><span>99.86% accuracy</span><span>~79,900 predictions/sec</span><span>13 attack types</span><span>78 flow features</span></div>
+</div></header>
+<section><div class="wrap content">
+<article>
+<h2>Overview</h2>
+<p>Banks and IT service providers face a constant stream of network attacks, and signature-based tools miss new attack patterns. This project builds a platform that watches live network traffic, uses machine learning to classify each connection as normal or malicious, and responds automatically.</p>
+<div class="diagram"><svg viewBox="0 0 640 300" role="img" aria-label="Detection and response pipeline"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs><rect class="box" x="10" y="125" width="95" height="50" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="57.5" y="147.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Network</text><text class="lbl" x="57.5" y="161.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Traffic</text><rect class="box" x="135" y="125" width="95" height="50" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="182.5" y="147.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Scapy Capture</text><text class="lbl" x="182.5" y="161.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">78 features</text><rect x="260" y="125" width="105" height="50" rx="7" fill="#1b2a5c" stroke="#1b2a5c"/><text x="312.5" y="147.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Gradient</text><text x="312.5" y="161.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Boosting</text><rect class="box" x="260" y="225" width="105" height="44" rx="7" fill="#fff" stroke="#1b2a5c" stroke-dasharray="5 4"/><text class="lbl" x="312.5" y="244.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">WAF</text><text class="lbl" x="312.5" y="258.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">(HTTP model)</text><rect class="box" x="410" y="20" width="110" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="465.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">IPS Block</text><rect class="box" x="410" y="80" width="110" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="465.0" y="104.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Live Dashboard</text><rect class="box" x="410" y="140" width="110" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="465.0" y="164.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Alerts</text><rect class="box" x="410" y="200" width="110" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="465.0" y="224.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">SQLite History</text><rect class="box" x="410" y="260" width="110" height="36" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="465.0" y="282.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">SIEM Export</text><rect class="box" x="545" y="20" width="85" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="587.5" y="37.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Firewall /</text><text class="lbl" x="587.5" y="51.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">iptables</text><rect class="box" x="543" y="128" width="92" height="56" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="589.0" y="146.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Email</text><text class="lbl" x="589.0" y="160.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Telegram</text><text class="lbl" x="589.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Discord</text><g class="ln" stroke="#1b2a5c" stroke-width="1.7" fill="none" marker-end="url(#ah)"><path d="M105 150 H133"/><path d="M230 150 H258"/><path d="M312 225 V177"/><path d="M365 140 L408 42"/><path d="M365 146 L408 100"/><path d="M365 150 H408"/><path d="M365 156 L408 218"/><path d="M365 162 L408 276"/><path d="M520 40 H543"/><path d="M520 160 H541"/></g></svg><div class="cap">Detection and response pipeline</div></div>
+<h2>How it works</h2>
+<ol>
+<li><b>Capture:</b> Scapy captures live packets and groups them into flows, extracting the 78 features used by the CIC-IDS2017 dataset.</li>
+<li><b>Classify:</b> a Gradient Boosting model scores each flow and labels it as benign or one of 13 attack types.</li>
+<li><b>Respond:</b> malicious sources are blocked automatically through Windows Firewall or iptables on Linux.</li>
+<li><b>Report:</b> results stream to a live Socket.IO dashboard, are saved to SQLite, trigger alerts and can be exported to a SIEM.</li>
+</ol>
+<h2>Model results</h2>
+<p>Three models were trained on 50,000 CIC-IDS2017 records and compared:</p>
+<table class="data"><tr><th>Model</th><th>Accuracy</th><th>F1-score</th><th>Training time</th></tr>
+<tr><td><b>Gradient Boosting</b> (selected)</td><td>99.86%</td><td>0.9986</td><td>292 s</td></tr>
+<tr><td>Random Forest</td><td>99.76%</td><td>0.9976</td><td>22 s</td></tr>
+<tr><td>Extra Trees</td><td>99.54%</td><td>0.9954</td><td>8 s</td></tr></table>
+<p style="margin-top:10px">The selected model reached precision 0.9982, recall 0.9990 and ROC-AUC 0.9999. Rare attack classes were boosted with a data augmentation step before training.</p>
+<h2>Key features</h2>
+<ul>
+<li>Web Application Firewall middleware with a dedicated model for HTTP attacks such as SQL injection and XSS</li>
+<li>Multi-channel alerting by email, Telegram and Discord, with traffic-spike and sustained-attack detection</li>
+<li>SIEM export in CEF, LEEF and JSON formats over syslog (UDP, TCP or TLS)</li>
+<li>Online learning that updates the model incrementally as new data arrives</li>
+<li>Multi-user login with admin and viewer roles, PBKDF2 password hashing and login lockout</li>
+</ul>
+<h2>Security hardening</h2>
+<p>Before publishing the code I reviewed it as a security product should be reviewed:</p>
+<ul>
+<li>Removed the hard-coded default admin password. The first admin password is now random or set through an environment variable.</li>
+<li>Restricted the live WebSocket feed to authenticated users only.</li>
+<li>Limited cross-origin access to localhost by default, and kept credentials out of the repository.</li>
+</ul>
+<h2>What I learned</h2>
+<p>How to turn raw packets into features a model can use, how to evaluate models beyond accuracy alone, and how detection, response and reporting fit together in a real security tool.</p>
+<div class="next-prev"><span></span><a class="btn outline" href="iot-power-management.html">Smart Power Management System →</a></div>
+</article>
+<aside><div class="card">
+  <h3>Technologies</h3>
+  <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Flask-SocketIO</span><span class="tag">Scapy</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">SQLite</span><span class="tag">psutil</span></div>
+  <h3>My role</h3>
+  <p style="font-size:.9rem">Sole developer: research, data preparation, model training and evaluation, application development and security hardening.</p>
+  <a class="btn solid" style="margin-top:18px;display:block;text-align:center" href="https://github.com/shamilmohamed-net/threat-intelligence-platform" target="_blank" rel="noopener">View code on GitHub</a>
+</div></aside>
+</div></section>
+<footer>© <span id="year">2026</span> Mohamed Shamil · <a href="../index.html">Back to home</a></footer>
+</body>
+</html>

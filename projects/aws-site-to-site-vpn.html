@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Site-to-Site VPN Deployment | Mohamed Shamil</title>
+<meta name="description" content="Encrypted IPSec connectivity between an on-premises network and an AWS VPC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js"></script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">MOHAMED SHAMIL</a>
+  <div class="nav-right">
+    <ul id="menu">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#certifications">Certifications</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</div></nav>
+<header class="hero small"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
+  <h1>AWS Site-to-Site VPN Deployment</h1>
+  <div class="role">Cloud Infrastructure · Hybrid Networking</div>
+  <div class="facts"><span>AWS VPC</span><span>IPSec encryption</span><span>Hybrid cloud</span><span>Least-privilege access</span></div>
+</div></header>
+<section><div class="wrap content">
+<article>
+<h2>Overview</h2>
+<p>Many organisations run some systems on their own premises and others in the cloud. This project connects an on-premises network to a private Amazon Web Services network (a VPC) over an encrypted IPSec tunnel, so the two behave like one private network without exposing traffic to the internet.</p>
+<div class="diagram"><svg viewBox="0 0 640 230" role="img" aria-label="Hybrid cloud connection"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs><rect x="10" y="20" width="230" height="190" rx="12" fill="none" stroke="#1b2a5c" stroke-dasharray="5 4" class="ln"/><text class="lbl" x="125" y="42" text-anchor="middle" font-size="11" fill="#5b6475">On-Premises Network</text><rect x="400" y="20" width="230" height="190" rx="12" fill="none" stroke="#f59e0b" stroke-dasharray="5 4"/><text x="515" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">AWS VPC</text><rect class="box" x="45" y="70" width="160" height="44" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="125.0" y="89.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Customer Gateway</text><text class="lbl" x="125.0" y="103.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">(on-prem router)</text><rect class="box" x="45" y="140" width="160" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="125.0" y="164.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Local LAN</text><rect x="435" y="70" width="160" height="44" rx="7" fill="#1b2a5c" stroke="#1b2a5c"/><text x="515.0" y="89.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Virtual Private</text><text x="515.0" y="103.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Gateway</text><rect class="box" x="435" y="140" width="160" height="40" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="515.0" y="157.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Private Subnet</text><text class="lbl" x="515.0" y="171.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">+ Security Groups</text><g class="ln" stroke="#1b2a5c" stroke-width="2"><line x1="205" y1="86" x2="435" y2="86" stroke-dasharray="8 4"/><line x1="205" y1="98" x2="435" y2="98" stroke-dasharray="8 4"/><line x1="125" y1="114" x2="125" y2="140"/><line x1="515" y1="114" x2="515" y2="140"/></g><text class="lbl" x="320" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#1b2a5c">IPSec tunnels</text></svg><div class="cap">Hybrid cloud connection</div></div>
+<h2>Components</h2>
+<ul>
+<li><b>VPC and private subnet:</b> an isolated network inside AWS for cloud resources</li>
+<li><b>Virtual Private Gateway:</b> the AWS end of the VPN, attached to the VPC</li>
+<li><b>Customer Gateway:</b> a record in AWS describing the on-premises router and its public IP</li>
+<li><b>Site-to-Site VPN connection:</b> IPSec tunnels between the two gateways. AWS provides two tunnels for redundancy.</li>
+<li><b>Route tables:</b> routes so each side knows to reach the other through the VPN</li>
+<li><b>Security groups:</b> firewall rules allowing only the traffic the on-premises network needs</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Planned non-overlapping IP ranges for the on-premises network and the VPC</li>
+<li>Created the VPC, subnet, Virtual Private Gateway and Customer Gateway</li>
+<li>Created the Site-to-Site VPN connection and applied the generated settings to the on-premises router</li>
+<li>Updated route tables and security groups</li>
+<li>Tested connectivity across the tunnel and confirmed that it was up</li>
+</ol>
+<h2>What I learned</h2>
+<p>How cloud networking maps onto traditional networking concepts, why IP planning matters before building, and how security groups enforce least-privilege access in the cloud.</p>
+<div class="next-prev"><a class="btn outline" href="enterprise-network.html">← Multi-Zone Enterprise Network Security</a><a class="btn outline" href="home-lab.html">Cybersecurity Home Lab →</a></div>
+</article>
+<aside><div class="card">
+  <h3>Technologies</h3>
+  <div class="tags"><span class="tag">AWS VPC</span><span class="tag">Virtual Private Gateway</span><span class="tag">Customer Gateway</span><span class="tag">IPSec VPN</span><span class="tag">Route Tables</span><span class="tag">Security Groups</span></div>
+  <h3>My role</h3>
+  <p style="font-size:.9rem">Planned the addressing, built the AWS and on-premises configuration and tested the connection end to end.</p>
+  
+</div></aside>
+</div></section>
+<footer>© <span id="year">2026</span> Mohamed Shamil · <a href="../index.html">Back to home</a></footer>
+</body>
+</html>

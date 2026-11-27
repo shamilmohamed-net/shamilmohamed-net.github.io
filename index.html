@@ -4,254 +4,117 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Shamil | Network Engineering Portfolio</title>
-<meta name="description" content="Portfolio of Mohamed Shamil, Computer Networking and Cloud Security graduate from Kandy, Sri Lanka.">
+<meta name="description" content="Portfolio of Mohamed Shamil, Computer Networking and Cloud Security graduate from Kandy, Sri Lanka. Projects in network security, cloud networking, IoT and machine-learning intrusion detection.">
+<meta property="og:title" content="Mohamed Shamil | Network Engineering Portfolio">
+<meta property="og:description" content="Computer Networking & Cloud Security graduate. Projects, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root { --navy:#1b2a5c; --navy2:#2c3f7a; --ink:#1f2430; --muted:#5b6475; --line:#e3e6ee; --bg:#f6f7fb; --accent:#3b82f6; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'Montserrat',sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
-  a { color:var(--navy2); text-decoration:none; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-
-  nav { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:10; }
-  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
-  nav .logo { font-weight:700; color:var(--navy); letter-spacing:.5px; }
-  nav ul { list-style:none; display:flex; gap:24px; font-size:.9rem; font-weight:500; }
-  nav ul a { color:var(--ink); }
-  nav ul a:hover { color:var(--navy2); }
-
-  header { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:90px 0 80px; }
-  header h1 { font-size:2.8rem; letter-spacing:1px; line-height:1.15; }
-  header .role { font-size:1.1rem; font-weight:500; opacity:.9; margin-top:10px; }
-  header p.intro { max-width:640px; margin-top:22px; opacity:.92; }
-  .btns { margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
-  .btn { padding:11px 22px; border-radius:6px; font-weight:600; font-size:.92rem; }
-  .btn.primary { background:#fff; color:var(--navy); }
-  .btn.ghost { border:1.5px solid rgba(255,255,255,.7); color:#fff; }
-
-  section { padding:70px 0; }
-  section.alt { background:var(--bg); }
-  h2 { font-size:1.6rem; color:var(--navy); margin-bottom:8px; }
-  .sub { color:var(--muted); margin-bottom:34px; }
-
-  .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
-  .skill { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
-  .skill h3 { font-size:1rem; color:var(--navy); margin-bottom:12px; }
-  .tags { display:flex; flex-wrap:wrap; gap:7px; }
-  .tag { font-size:.78rem; background:#eef1f8; color:var(--navy); padding:4px 10px; border-radius:20px; font-weight:500; }
-
-  .project { display:grid; grid-template-columns:1.05fr 1fr; gap:34px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px; margin-bottom:26px; }
-  .project:nth-child(even) .diagram { order:-1; }
-  .project h3 { font-size:1.15rem; color:var(--navy); margin-bottom:4px; }
-  .project .meta { font-size:.82rem; color:var(--muted); font-style:italic; margin-bottom:14px; }
-  .project ul { padding-left:18px; margin-bottom:14px; font-size:.93rem; }
-  .project li { margin-bottom:6px; }
-  .diagram { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:14px; }
-  .diagram svg { width:100%; height:auto; display:block; }
-  .diagram .cap { font-size:.75rem; color:var(--muted); text-align:center; margin-top:6px; }
-  svg text { font-family:'Montserrat',sans-serif; }
-
-  .timeline .item { border-left:3px solid var(--navy); padding:0 0 26px 22px; position:relative; }
-  .timeline .item::before { content:''; position:absolute; left:-8px; top:4px; width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid var(--navy); }
-  .timeline h3 { font-size:1rem; color:var(--navy); }
-  .timeline .when { font-size:.83rem; color:var(--muted); font-weight:600; margin-bottom:6px; }
-  .timeline ul { padding-left:18px; font-size:.92rem; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
-
-  .contact { text-align:center; }
-  .contact .cards { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:24px; }
-  .contact .card { border:1px solid var(--line); border-radius:10px; padding:16px 22px; min-width:220px; background:#fff; }
-  .contact .card b { display:block; color:var(--navy); font-size:.85rem; margin-bottom:4px; }
-  footer { text-align:center; font-size:.8rem; color:var(--muted); padding:26px 0; border-top:1px solid var(--line); }
-
-  @media (max-width:780px) {
-    nav ul { display:none; }
-    header h1 { font-size:2.1rem; }
-    .project, .two { grid-template-columns:1fr; }
-    .project:nth-child(even) .diagram { order:0; }
-  }
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/main.js"></script>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <span class="logo">MOHAMED SHAMIL</span>
-  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="logo" href="index.html">MOHAMED SHAMIL</a>
+  <div class="nav-right">
+    <ul id="menu">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
 </div></nav>
 
-<header id="about"><div class="wrap">
+<header class="hero" id="about"><div class="wrap">
   <h1>MOHAMED SHAMIL</h1>
   <div class="role">Network Engineering Graduate | Cloud &amp; Network Security</div>
   <p class="intro">Motivated fresh graduate in BEng (Hons) Computer Networking and Cloud Security from London Metropolitan University, with hands-on project experience in network design, firewall configuration, VPNs and cloud networking. Eager to learn, quick to adapt and keen to build professional experience in a real-world IT environment.</p>
+  <span class="badge">● Open to entry-level &amp; trainee roles</span>
   <div class="btns">
     <a class="btn primary" href="#projects">View Projects</a>
     <a class="btn ghost" href="Mohamed_Shamil_CV.pdf" download>Download CV</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/shamil-sham-1082a92a3" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/shamilmohamed-net" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></header>
 
 <section id="skills" class="alt"><div class="wrap">
   <h2>Technical Skills</h2>
   <p class="sub">Tools and technologies used across my degree projects and labs.</p>
-  <div class="skills">
-    <div class="skill"><h3>Networking</h3><div class="tags"><span class="tag">TCP/IP</span><span class="tag">VLANs</span><span class="tag">Inter-VLAN Routing</span><span class="tag">OSPFv2</span><span class="tag">NAT/PAT</span><span class="tag">ACLs</span><span class="tag">IPSec VPN</span><span class="tag">QoS</span></div></div>
-    <div class="skill"><h3>Security</h3><div class="tags"><span class="tag">Palo Alto NGFW</span><span class="tag">Cisco ASA</span><span class="tag">Zone-Based Firewall</span><span class="tag">IDS/IPS</span><span class="tag">AAA</span><span class="tag">Cryptography</span></div></div>
-    <div class="skill"><h3>Cloud &amp; IoT</h3><div class="tags"><span class="tag">AWS VPC</span><span class="tag">Site-to-Site VPN</span><span class="tag">MQTT</span><span class="tag">Node-RED</span><span class="tag">InfluxDB</span><span class="tag">Grafana</span><span class="tag">ESP32</span></div></div>
-    <div class="skill"><h3>Tools</h3><div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">Python</span><span class="tag">Wireshark</span><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">VMware</span></div></div>
+  <div class="grid g4">
+    <div class="card"><h3>Networking</h3><div class="tags"><span class="tag">TCP/IP</span><span class="tag">VLANs</span><span class="tag">Inter-VLAN Routing</span><span class="tag">OSPFv2</span><span class="tag">NAT/PAT</span><span class="tag">ACLs</span><span class="tag">IPSec VPN</span><span class="tag">QoS</span></div></div>
+    <div class="card"><h3>Security</h3><div class="tags"><span class="tag">Palo Alto NGFW</span><span class="tag">Cisco ASA</span><span class="tag">Zone-Based Firewall</span><span class="tag">IDS/IPS</span><span class="tag">AAA</span><span class="tag">Cryptography</span></div></div>
+    <div class="card"><h3>Cloud &amp; IoT</h3><div class="tags"><span class="tag">AWS VPC</span><span class="tag">Site-to-Site VPN</span><span class="tag">MQTT</span><span class="tag">Node-RED</span><span class="tag">InfluxDB</span><span class="tag">Grafana</span><span class="tag">ESP32</span></div></div>
+    <div class="card"><h3>Tools</h3><div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">Python</span><span class="tag">Wireshark</span><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">VMware</span></div></div>
   </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="sub">Selected work from my degree and personal labs.</p>
-
-  <div class="project">
-    <div>
+  <p class="sub">Selected work from my degree and personal labs. Open a project for the full write-up.</p>
+  <div class="grid g3">
+    <div class="card pcard">
+      <span class="kind">Dissertation</span>
       <h3>AI-Powered Predictive Threat Intelligence Platform</h3>
-      <div class="meta">Final-Year Dissertation | Machine Learning · IDS/IPS · WAF</div>
-      <ul>
-        <li>Built a real-time threat detection platform for banking and IT environments using Scapy packet capture and a Gradient Boosting classifier.</li>
-        <li>Integrated WAF middleware, automated IPS response, AlienVault OTX threat feeds and a live Flask-SocketIO dashboard.</li>
-      </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Flask-SocketIO</span><span class="tag">Scapy</span><span class="tag">scikit-learn</span><span class="tag">AlienVault OTX</span></div>
+      <p>Real-time intrusion detection and prevention using live packet capture and a Gradient Boosting classifier, with automated IP blocking, a WAF and a live dashboard.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Scapy</span><span class="tag">scikit-learn</span><span class="tag">Flask</span></div>
+      <div class="links"><a class="btn solid" href="projects/threat-intelligence.html">Read more</a><a class="btn outline" href="https://github.com/shamilmohamed-net/threat-intelligence-platform" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 420 230">
-        <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs>
-        <g font-size="11" font-weight="600" text-anchor="middle">
-          <rect x="10" y="90" width="80" height="44" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="50" y="110" fill="#1b2a5c">Network</text><text x="50" y="124" fill="#1b2a5c">Traffic</text>
-          <rect x="120" y="90" width="80" height="44" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="160" y="110" fill="#1b2a5c">Scapy</text><text x="160" y="124" fill="#1b2a5c">Capture</text>
-          <rect x="230" y="90" width="80" height="44" rx="6" fill="#1b2a5c"/><text x="270" y="110" fill="#fff">ML</text><text x="270" y="124" fill="#fff">Classifier</text>
-          <rect x="335" y="20" width="76" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="373" y="44" fill="#1b2a5c">IPS Block</text>
-          <rect x="335" y="92" width="76" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="373" y="116" fill="#1b2a5c">Dashboard</text>
-          <rect x="335" y="164" width="76" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="373" y="188" fill="#1b2a5c">Alerts</text>
-          <rect x="230" y="176" width="80" height="40" rx="6" fill="#eef1f8" stroke="#1b2a5c" stroke-dasharray="4 3"/><text x="270" y="200" fill="#1b2a5c">OTX Feeds</text>
-        </g>
-        <g stroke="#1b2a5c" stroke-width="1.6" fill="none" marker-end="url(#a1)">
-          <path d="M90 112 H118"/><path d="M200 112 H228"/><path d="M310 104 L333 44"/><path d="M310 112 H333"/><path d="M310 120 L333 182"/><path d="M270 176 V136"/>
-        </g>
-      </svg>
-      <div class="cap">Detection pipeline</div>
-    </div>
-  </div>
-
-  <div class="project">
-    <div>
+    <div class="card pcard">
+      <span class="kind">IoT · Group Leader</span>
       <h3>Smart Power Management System</h3>
-      <div class="meta">IoT Group Project — Group Leader | MQTT · Cloud Monitoring · Alerting</div>
-      <ul>
-        <li>Led a team of five to build an ESP32-based power monitoring system with cloud MQTT messaging, time-series storage and real-time dashboards.</li>
-        <li>Implemented automated Telegram alerts and delivered the report, viva guide, presentation and logbook.</li>
-      </ul>
-      <div class="tags"><span class="tag">ESP32</span><span class="tag">HiveMQ Cloud</span><span class="tag">Node-RED</span><span class="tag">InfluxDB v2</span><span class="tag">Grafana</span></div>
+      <p>ESP32-based power monitoring with cloud MQTT messaging, time-series storage, Grafana dashboards and automated Telegram alerts.</p>
+      <div class="tags"><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Node-RED</span><span class="tag">Grafana</span></div>
+      <div class="links"><a class="btn solid" href="projects/iot-power-management.html">Read more</a></div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 420 200">
-        <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs>
-        <g font-size="11" font-weight="600" text-anchor="middle">
-          <rect x="8" y="78" width="72" height="44" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="44" y="98" fill="#1b2a5c">ESP32</text><text x="44" y="112" fill="#1b2a5c">Sensors</text>
-          <rect x="106" y="78" width="82" height="44" rx="6" fill="#1b2a5c"/><text x="147" y="98" fill="#fff">HiveMQ</text><text x="147" y="112" fill="#fff">MQTT Broker</text>
-          <rect x="214" y="78" width="72" height="44" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="250" y="104" fill="#1b2a5c">Node-RED</text>
-          <rect x="316" y="14" width="96" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="364" y="38" fill="#1b2a5c">InfluxDB</text>
-          <rect x="316" y="80" width="96" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="364" y="104" fill="#1b2a5c">Grafana</text>
-          <rect x="316" y="146" width="96" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="364" y="170" fill="#1b2a5c">Telegram Bot</text>
-        </g>
-        <g stroke="#1b2a5c" stroke-width="1.6" fill="none" marker-end="url(#a2)">
-          <path d="M80 100 H104"/><path d="M188 100 H212"/><path d="M286 92 L314 38"/><path d="M286 100 H314"/><path d="M286 108 L314 164"/>
-        </g>
-      </svg>
-      <div class="cap">Data flow from sensor to alert</div>
-    </div>
-  </div>
-
-  <div class="project">
-    <div>
+    <div class="card pcard">
+      <span class="kind">Network Security</span>
       <h3>Multi-Zone Enterprise Network Security</h3>
-      <div class="meta">Cisco Packet Tracer | Firewall · ZBF · VPN · Routing</div>
-      <ul>
-        <li>Designed a multi-router enterprise network with Cisco ASA 5506-X, Zone-Based Firewall, OSPFv2 and inter-VLAN routing.</li>
-        <li>Configured NAT/PAT, ACLs, site-to-site IPSec VPN, QoS policy maps and ICMP stateful inspection.</li>
-      </ul>
-      <div class="tags"><span class="tag">ASA 5506-X</span><span class="tag">ZBF</span><span class="tag">OSPFv2</span><span class="tag">IPSec VPN</span><span class="tag">NAT/PAT</span></div>
+      <p>Multi-router enterprise network secured with a Cisco ASA, Zone-Based Firewall, ACLs and site-to-site IPSec VPN, routed with OSPFv2.</p>
+      <div class="tags"><span class="tag">Cisco ASA</span><span class="tag">ZBF</span><span class="tag">OSPFv2</span><span class="tag">IPSec</span></div>
+      <div class="links"><a class="btn solid" href="projects/enterprise-network.html">Read more</a></div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 420 240">
-        <g stroke="#1b2a5c" stroke-width="1.6">
-          <line x1="210" y1="38" x2="210" y2="70"/><line x1="210" y1="104" x2="110" y2="140"/><line x1="210" y1="104" x2="310" y2="140"/><line x1="110" y1="140" x2="310" y2="140" stroke-dasharray="5 4"/>
-          <line x1="110" y1="160" x2="110" y2="186"/><line x1="110" y1="186" x2="60" y2="200"/><line x1="110" y1="186" x2="160" y2="200"/>
-          <line x1="310" y1="160" x2="310" y2="200"/>
-        </g>
-        <g font-size="10.5" font-weight="600" text-anchor="middle">
-          <rect x="165" y="8" width="90" height="30" rx="15" fill="#eef1f8" stroke="#1b2a5c"/><text x="210" y="27" fill="#1b2a5c">Internet</text>
-          <rect x="165" y="70" width="90" height="34" rx="6" fill="#1b2a5c"/><text x="210" y="91" fill="#fff">ASA Firewall</text>
-          <circle cx="110" cy="150" r="17" fill="#fff" stroke="#1b2a5c"/><text x="110" y="154" fill="#1b2a5c">R1</text>
-          <circle cx="310" cy="150" r="17" fill="#fff" stroke="#1b2a5c"/><text x="310" y="154" fill="#1b2a5c">R2</text>
-          <text x="210" y="134" fill="#5b6475" font-weight="500">IPSec VPN</text>
-          <rect x="22" y="200" width="76" height="28" rx="5" fill="#fff" stroke="#1b2a5c"/><text x="60" y="218" fill="#1b2a5c">VLAN 10</text>
-          <rect x="122" y="200" width="76" height="28" rx="5" fill="#fff" stroke="#1b2a5c"/><text x="160" y="218" fill="#1b2a5c">VLAN 20</text>
-          <rect x="262" y="200" width="96" height="28" rx="5" fill="#fff" stroke="#1b2a5c"/><text x="310" y="218" fill="#1b2a5c">Branch LAN</text>
-        </g>
-      </svg>
-      <div class="cap">Simplified topology</div>
-    </div>
-  </div>
-
-  <div class="project">
-    <div>
+    <div class="card pcard">
+      <span class="kind">Cloud</span>
       <h3>AWS Site-to-Site VPN Deployment</h3>
-      <div class="meta">Cloud Infrastructure | AWS · IPSec VPN · Hybrid Networking</div>
-      <ul>
-        <li>Built an encrypted IPSec site-to-site tunnel between on-premises infrastructure and an AWS VPC through a Virtual Private Gateway.</li>
-        <li>Configured the Customer Gateway, route tables and security groups for secure hybrid cloud connectivity.</li>
-      </ul>
-      <div class="tags"><span class="tag">AWS VPC</span><span class="tag">Virtual Private Gateway</span><span class="tag">Customer Gateway</span><span class="tag">Security Groups</span></div>
+      <p>Encrypted IPSec connectivity between an on-premises network and an AWS VPC using a Virtual Private Gateway and Customer Gateway.</p>
+      <div class="tags"><span class="tag">AWS VPC</span><span class="tag">VGW</span><span class="tag">IPSec</span><span class="tag">Security Groups</span></div>
+      <div class="links"><a class="btn solid" href="projects/aws-site-to-site-vpn.html">Read more</a></div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 420 190">
-        <g font-size="11" font-weight="600" text-anchor="middle">
-          <rect x="8" y="30" width="140" height="130" rx="10" fill="#fff" stroke="#1b2a5c" stroke-dasharray="5 4"/><text x="78" y="50" fill="#5b6475" font-weight="500">On-Premises</text>
-          <rect x="28" y="70" width="100" height="34" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="78" y="91" fill="#1b2a5c">Customer GW</text>
-          <rect x="28" y="116" width="100" height="30" rx="6" fill="#eef1f8" stroke="#1b2a5c"/><text x="78" y="135" fill="#1b2a5c">Local LAN</text>
-          <rect x="272" y="30" width="140" height="130" rx="10" fill="#fff" stroke="#f59e0b" stroke-dasharray="5 4"/><text x="342" y="50" fill="#b45309">AWS VPC</text>
-          <rect x="292" y="70" width="100" height="34" rx="6" fill="#1b2a5c"/><text x="342" y="91" fill="#fff">VPN Gateway</text>
-          <rect x="292" y="116" width="100" height="30" rx="6" fill="#eef1f8" stroke="#1b2a5c"/><text x="342" y="135" fill="#1b2a5c">Private Subnet</text>
-          <text x="210" y="76" fill="#1b2a5c">IPSec Tunnel</text>
-        </g>
-        <g stroke="#1b2a5c" stroke-width="2"><line x1="128" y1="87" x2="292" y2="87" stroke-dasharray="7 4"/><line x1="78" y1="104" x2="78" y2="116"/><line x1="342" y1="104" x2="342" y2="116"/></g>
-      </svg>
-      <div class="cap">Hybrid cloud connection</div>
-    </div>
-  </div>
-
-  <div class="project">
-    <div>
+    <div class="card pcard">
+      <span class="kind">Personal Lab</span>
       <h3>Cybersecurity Home Lab</h3>
-      <div class="meta">Personal Lab | Virtualisation · Packet Analysis · IDS/IPS</div>
-      <ul>
-        <li>Set up a virtualised Kali Linux lab on VMware Workstation for packet capture, traffic analysis and IDS/IPS testing.</li>
-        <li>Hosted a Flask and scikit-learn IDS/IPS dashboard with Npcap capture, exposed securely through Cloudflare Tunnel.</li>
-      </ul>
-      <div class="tags"><span class="tag">Kali Linux</span><span class="tag">VMware</span><span class="tag">Wireshark</span><span class="tag">Cloudflare Tunnel</span></div>
-    </div>
-    <div class="diagram">
-      <svg viewBox="0 0 420 190">
-        <g font-size="11" font-weight="600" text-anchor="middle">
-          <rect x="8" y="20" width="250" height="150" rx="10" fill="#fff" stroke="#1b2a5c" stroke-dasharray="5 4"/><text x="133" y="40" fill="#5b6475" font-weight="500">Host PC — VMware Workstation</text>
-          <rect x="26" y="60" width="100" height="40" rx="6" fill="#1b2a5c"/><text x="76" y="84" fill="#fff">Kali Linux VM</text>
-          <rect x="140" y="60" width="100" height="40" rx="6" fill="#fff" stroke="#1b2a5c"/><text x="190" y="84" fill="#1b2a5c">IDS Dashboard</text>
-          <rect x="26" y="116" width="214" height="34" rx="6" fill="#eef1f8" stroke="#1b2a5c"/><text x="133" y="137" fill="#1b2a5c">Npcap / Wireshark Capture</text>
-          <rect x="296" y="60" width="116" height="40" rx="6" fill="#fff" stroke="#f59e0b"/><text x="354" y="84" fill="#b45309">Cloudflare Tunnel</text>
-        </g>
-        <g stroke="#1b2a5c" stroke-width="1.6"><line x1="240" y1="80" x2="296" y2="80" stroke-dasharray="6 4"/><line x1="76" y1="100" x2="76" y2="116"/><line x1="190" y1="100" x2="190" y2="116"/></g>
-      </svg>
-      <div class="cap">Lab setup</div>
+      <p>Virtualised Kali Linux lab for packet capture, traffic analysis and IDS/IPS testing, with a dashboard exposed securely through Cloudflare Tunnel.</p>
+      <div class="tags"><span class="tag">Kali Linux</span><span class="tag">VMware</span><span class="tag">Wireshark</span></div>
+      <div class="links"><a class="btn solid" href="projects/home-lab.html">Read more</a></div>
     </div>
   </div>
 </div></section>
 
-<section id="experience" class="alt"><div class="wrap two">
+<section id="certifications" class="alt"><div class="wrap">
+  <h2>Certifications &amp; Learning</h2>
+  <p class="sub">Qualifications earned and certifications in progress.</p>
+  <div class="grid g3">
+    <div class="card cert">
+      <div class="ico">BEng</div>
+      <div><h3>BEng (Hons) Computer Networking &amp; Cloud Security</h3><div class="meta">London Metropolitan University · 2026</div><span class="status done">Completed</span></div>
+    </div>
+    <div class="card cert">
+      <div class="ico">HND</div>
+      <div><h3>HND in Network Engineering</h3><div class="meta">Pearson BTEC · 2025</div><span class="status done">Completed</span></div>
+    </div>
+    <div class="card cert">
+      <div class="ico">CCNA</div>
+      <div><h3>Cisco Certified Network Associate (CCNA 200-301)</h3><div class="meta">Cisco</div><span class="status progress">In preparation</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap two">
   <div>
     <h2>Experience</h2>
     <p class="sub">Professional work so far.</p>
@@ -276,8 +139,8 @@
     </div>
   </div>
   <div>
-    <h2>Education</h2>
-    <p class="sub">Qualifications.</p>
+    <h2>Education &amp; Activities</h2>
+    <p class="sub">Study and community.</p>
     <div class="timeline">
       <div class="item">
         <h3>BEng (Hons) Computer Networking &amp; Cloud Security</h3>
@@ -298,18 +161,29 @@
   </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
+<section id="contact" class="alt"><div class="wrap">
   <h2>Get in Touch</h2>
   <p class="sub">Open to entry-level and trainee roles in Network Engineering, IT Support and Network Security.</p>
-  <div class="cards">
-    <div class="card"><b>Email</b><a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a></div>
-    <div class="card"><b>Phone / WhatsApp</b><a href="tel:+94765596569">+94 76 559 6569</a></div>
-    <div class="card"><b>LinkedIn</b><a href="https://www.linkedin.com/in/shamil-sham-1082a92a3" target="_blank" rel="noopener">shamil-sham-1082a92a3</a></div>
-    <div class="card"><b>Location</b>Kandy, Sri Lanka</div>
+  <div class="contact-grid">
+    <div class="info-list">
+      <div class="row"><b>Email</b><a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a></div>
+      <div class="row"><b>Phone / WhatsApp</b><a href="tel:+94765596569">+94 76 559 6569</a></div>
+      <div class="row"><b>LinkedIn</b><a href="https://www.linkedin.com/in/shamil-sham-1082a92a3" target="_blank" rel="noopener">shamil-sham-1082a92a3</a></div>
+      <div class="row"><b>GitHub</b><a href="https://github.com/shamilmohamed-net" target="_blank" rel="noopener">shamilmohamed-net</a></div>
+      <div class="row"><b>Location</b>Kandy, Sri Lanka</div>
+    </div>
+    <form class="card" id="contactForm" novalidate>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
+      <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" required maxlength="150" autocomplete="email"></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" name="_subject" type="text" maxlength="150" placeholder="e.g. Trainee Network Engineer role"></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="4000"></textarea></div>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn solid">Send Message</button>
+      <div id="formStatus" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </div></section>
 
-<footer>© 2026 Mohamed Shamil</footer>
-
+<footer>© <span id="year">2026</span> Mohamed Shamil · Built and hosted on GitHub Pages</footer>
 </body>
 </html>

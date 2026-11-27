@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Power Management System | Mohamed Shamil</title>
+<meta name="description" content="ESP32-based IoT power monitoring with MQTT, Node-RED, InfluxDB, Grafana and Telegram alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js"></script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">MOHAMED SHAMIL</a>
+  <div class="nav-right">
+    <ul id="menu">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#certifications">Certifications</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</div></nav>
+<header class="hero small"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
+  <h1>Smart Power Management System</h1>
+  <div class="role">IoT Group Project · CT6058 · Group Leader</div>
+  <div class="facts"><span>Team of 5</span><span>Group leader</span><span>Cloud MQTT</span><span>Real-time alerts</span></div>
+</div></header>
+<section><div class="wrap content">
+<article>
+<h2>Overview</h2>
+<p>An IoT system that monitors electrical power usage in real time and alerts users when something needs attention. Sensor readings travel from an ESP32 microcontroller through a cloud MQTT broker into a time-series database, where they are visualised on live dashboards.</p>
+<div class="diagram"><svg viewBox="0 0 640 230" role="img" aria-label="Data flow from sensor to dashboard and alert"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z" fill="#1b2a5c"/></marker></defs><rect class="box" x="10" y="90" width="95" height="50" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="57.5" y="112.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">ESP32</text><text class="lbl" x="57.5" y="126.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">+ Sensors</text><rect x="140" y="90" width="110" height="50" rx="7" fill="#1b2a5c" stroke="#1b2a5c"/><text x="195.0" y="112.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">HiveMQ Cloud</text><text x="195.0" y="126.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">MQTT Broker</text><rect class="box" x="285" y="90" width="95" height="50" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="332.5" y="112.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Node-RED</text><text class="lbl" x="332.5" y="126.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Flows</text><rect class="box" x="420" y="15" width="110" height="42" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="475.0" y="40.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">InfluxDB v2</text><rect class="box" x="420" y="94" width="110" height="42" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="475.0" y="119.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Grafana</text><rect class="box" x="420" y="173" width="110" height="42" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="475.0" y="198.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Telegram Bot</text><rect class="box" x="555" y="94" width="75" height="42" rx="7" fill="#fff" stroke="#1b2a5c"/><text class="lbl" x="592.5" y="119.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2a5c">Users</text><g class="ln" stroke="#1b2a5c" stroke-width="1.7" fill="none" marker-end="url(#ah)"><path d="M105 115 H138"/><path d="M250 115 H283"/><path d="M380 108 L418 38"/><path d="M380 115 H418"/><path d="M380 122 L418 192"/><path d="M530 115 H553"/><path d="M530 194 L553 130"/></g></svg><div class="cap">Data flow from sensor to dashboard and alert</div></div>
+<h2>Architecture</h2>
+<ol>
+<li><b>Sensing:</b> an ESP32 reads power data, simulated in Wokwi, and publishes it as MQTT messages.</li>
+<li><b>Messaging:</b> HiveMQ Cloud acts as the MQTT broker, separating devices from the processing layer.</li>
+<li><b>Processing:</b> Node-RED subscribes to the topics, processes the readings and routes them onward.</li>
+<li><b>Storage and visualisation:</b> InfluxDB v2 stores the time-series data, and Grafana displays live dashboards.</li>
+<li><b>Alerting:</b> a Telegram bot notifies users automatically when readings cross set thresholds.</li>
+</ol>
+<h2>Security considerations</h2>
+<p>As part of the IoT Systems Security module, the design considered how IoT devices are attacked, including lessons from the Mirai botnet. Key points were using an authenticated cloud broker instead of an open one and separating the device layer from the processing and storage layers.</p>
+<h2>Leadership</h2>
+<p>As group leader I divided the work across the team, kept the project on schedule and brought the deliverables together into the final report, viva guide, presentation and logbook.</p>
+<h2>What I learned</h2>
+<p>How publish/subscribe messaging connects many devices reliably, how to build a full data pipeline from sensor to dashboard, and how to lead a team towards a shared deadline.</p>
+<div class="next-prev"><a class="btn outline" href="threat-intelligence.html">← AI-Powered Predictive Threat Intelligence Platform</a><a class="btn outline" href="enterprise-network.html">Multi-Zone Enterprise Network Security →</a></div>
+</article>
+<aside><div class="card">
+  <h3>Technologies</h3>
+  <div class="tags"><span class="tag">ESP32</span><span class="tag">Wokwi</span><span class="tag">MQTT</span><span class="tag">HiveMQ Cloud</span><span class="tag">Node-RED</span><span class="tag">InfluxDB v2</span><span class="tag">Grafana</span><span class="tag">Telegram Bot API</span></div>
+  <h3>My role</h3>
+  <p style="font-size:.9rem">Group leader: coordinated the team of five, planned the architecture and delivered the report, viva guide, presentation and logbook.</p>
+  
+</div></aside>
+</div></section>
+<footer>© <span id="year">2026</span> Mohamed Shamil · <a href="../index.html">Back to home</a></footer>
+</body>
+</html>
