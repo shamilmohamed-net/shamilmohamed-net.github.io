@@ -5,133 +5,164 @@
 <title>Mohamed Shamil - CV</title>
 <meta name="author" content="Mohamed Shamil">
 <!--
-  ATS-friendly source for Mohamed_Shamil_CV.pdf (one A4 page).
-  Single column, standard font, standard headings, no tables, icons or text boxes.
+  Source for Mohamed_Shamil_CV.pdf (one A4 page): ATS-friendly with a styled look.
+  ATS rules kept: single column in reading order, real text, standard headings, no tables,
+  text boxes, icons or positioned elements; decoration is CSS only (colours, rules, dot texture).
   Not published: GitHub Pages skips folders starting with "_".
-  Rebuild: print to PDF from Edge or Chrome (A4, margins from @page, headers/footers off),
-  or run headless Edge with --print-to-pdf. The earlier two-column design is kept in cv-designed.html.
+  Rebuild: print to PDF from Edge or Chrome (A4, margins none, background graphics on,
+  headers/footers off), or run headless Edge with --print-to-pdf.
+  The earlier two-column design is kept in cv-designed.html.
 -->
 <style>
-  @page { size: A4; margin: 9mm 14mm 8mm; }
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.27; color: #000; background: #fff; }
-  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 10mm 14mm; } }
+  body { width: 210mm; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.22; color: #1d2130; background: #fff; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  @media screen { body { margin: 0 auto; box-shadow: 0 0 0 1px #ddd; } }
   a { color: inherit; text-decoration: none; }
   .nw { white-space: nowrap; }
 
-  h1 { font-size: 20pt; font-weight: bold; letter-spacing: .02em; }
-  .headline { margin-top: 2pt; font-size: 10.5pt; font-weight: bold; color: #1f3a8a; }
-  .contact { margin-top: 3pt; font-size: 9.2pt; }
-  .contact + .contact { margin-top: 1pt; }
+  /* Header band */
+  header { padding: 7.5mm 14mm 5mm; background-color: #0f1b3d; background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.3px); background-size: 9pt 9pt; border-bottom: 3pt solid #2b63f0; color: #fff; }
+  h1 { font-size: 26pt; font-weight: 700; line-height: 1; letter-spacing: .04em; }
+  .headline { margin-top: 4pt; font-size: 11.5pt; font-weight: 700; letter-spacing: .02em; color: #9cc0ff; }
+  .contact { margin-top: 5pt; font-size: 9.8pt; color: #e3e9f7; }
+  .contact + .contact { margin-top: 1.5pt; }
+  .contact .sep { margin: 0 5pt; color: #6ea2ff; }
 
-  h2 { margin: 6pt 0 2.5pt; padding-bottom: 1.2pt; border-bottom: .8pt solid #1f3a8a; font-size: 10pt; font-weight: bold; letter-spacing: .04em; color: #1f3a8a; }
-  h3 { font-size: 9.7pt; font-weight: bold; }
+  main { padding: 3mm 14mm 4.5mm; }
+
+  /* Section headings: blue bar, title, hairline */
+  h2 { display: flex; align-items: center; gap: 6pt; margin: 5.5pt 0 3pt; font-size: 10.8pt; font-weight: 700; letter-spacing: .02em; color: #1f4fd8; }
+  h2::before { content: ""; flex: none; width: 11pt; height: 3pt; border-radius: 2pt; background: #2b63f0; }
+  h2::after { content: ""; flex: 1; height: .7pt; background: #d3dbee; }
+
+  p { color: #2d3242; }
+  .summary { line-height: 1.3; }
+
+  /* Skills: category column + items */
+  .skills { display: grid; grid-template-columns: 23mm 1fr; gap: 1.8pt 8pt; }
+  .skills dt { font-weight: 700; color: #1f4fd8; }
+  .skills dd { color: #2d3242; }
+
+  /* Entries with a thin left rule */
+  .entry { padding-left: 7pt; border-left: 1.6pt solid #d6e0f7; }
+  .entry + .entry { margin-top: 3.5pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  .row span { flex: none; font-size: 9.2pt; }
-  .entry + .entry { margin-top: 3pt; }
-  .sub { font-style: italic; }
-  ul { margin-top: 1pt; padding-left: 13pt; }
+  h3 { font-size: 10.5pt; font-weight: 700; color: #0f1b3d; }
+  .meta { flex: none; font-size: 9.6pt; font-weight: 700; color: #1f4fd8; }
+  .sub { font-style: italic; color: #4a5163; }
+  ul { margin-top: 1pt; padding-left: 12pt; }
+  li { color: #2d3242; }
   li + li { margin-top: .6pt; }
-  .tech { margin-top: 1pt; font-size: 9.1pt; }
-  .skills p + p, .refs p + p, .lines p + p { margin-top: 1pt; }
+  li::marker { color: #2b63f0; }
+  .tech { margin-top: 1pt; font-size: 9.6pt; color: #4a5163; }
+  .tech b { color: #1d2130; }
+  .tech a { color: #1f4fd8; }
+  .lines p + p { margin-top: 1.5pt; }
+  .lines b { color: #0f1b3d; }
 </style>
 </head>
 <body>
 
-<h1>MOHAMED SHAMIL</h1>
-<p class="headline">Network Engineering Graduate | Network Security | IT Support</p>
-<p class="contact">Kandy, Sri Lanka | <a href="tel:+94765596569">+94 76 559 6569</a> | <a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a></p>
-<p class="contact"><a class="nw" href="https://www.linkedin.com/in/shamil-sham-1082a92a3">linkedin.com/in/shamil-sham-1082a92a3</a> | <a class="nw" href="https://github.com/shamilmohamed-net">github.com/shamilmohamed-net</a> | <a class="nw" href="https://shamilmohamed-net.github.io/">shamilmohamed-net.github.io</a></p>
+<header>
+  <h1>MOHAMED SHAMIL</h1>
+  <p class="headline">Network Engineering Graduate | Network Security | IT Support</p>
+  <p class="contact">Kandy, Sri Lanka<span class="sep">|</span><a href="tel:+94765596569">+94 76 559 6569</a><span class="sep">|</span><a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a></p>
+  <p class="contact"><a class="nw" href="https://www.linkedin.com/in/shamil-sham-1082a92a3">linkedin.com/in/shamil-sham-1082a92a3</a><span class="sep">|</span><a class="nw" href="https://github.com/shamilmohamed-net">github.com/shamilmohamed-net</a><span class="sep">|</span><a class="nw" href="https://shamilmohamed-net.github.io/">shamilmohamed-net.github.io</a></p>
+</header>
 
-<h2>PROFESSIONAL SUMMARY</h2>
-<p>BEng (Hons) Computer Networking and Cloud Security graduate from London Metropolitan University with hands-on project experience in network design, firewall configuration, site-to-site IPSec VPN, AWS cloud networking and <span class="nw">machine-learning</span> intrusion detection. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
+<main>
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p class="summary">BEng (Hons) Computer Networking and Cloud Security graduate from London Metropolitan University with hands-on project experience in network design, firewall configuration, site-to-site IPSec VPN, AWS cloud networking and <span class="nw">machine-learning</span> intrusion detection. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
 
-<h2>TECHNICAL SKILLS</h2>
-<div class="skills">
-  <p><b>Networking:</b> TCP/IP, VLANs, inter-VLAN routing, OSPFv2, NAT/PAT, ACLs, IPSec VPN, QoS/MQC</p>
-  <p><b>Security:</b> Palo Alto NGFW, SSL inspection, Cisco ASA 5506-X, zone-based firewall, IDS/IPS, AAA, cryptography</p>
-  <p><b>Cloud and IoT:</b> AWS VPC, Site-to-Site VPN, MQTT, Node-RED, InfluxDB, Grafana, ESP32, Cloudflare Tunnel</p>
-  <p><b>Tools:</b> Python (Flask, Scapy, scikit-learn), Wireshark, Kali Linux, Nmap, Cisco Packet Tracer, VMware Workstation</p>
-</div>
+  <h2>TECHNICAL SKILLS</h2>
+  <dl class="skills">
+    <dt>Networking:</dt><dd>TCP/IP, VLANs, inter-VLAN routing, OSPFv2, NAT/PAT, ACLs, IPSec VPN, QoS/MQC</dd>
+    <dt>Security:</dt><dd>Palo Alto NGFW, SSL inspection, Cisco ASA 5506-X, zone-based firewall, IDS/IPS, AAA, cryptography</dd>
+    <dt>Cloud and IoT:</dt><dd>AWS VPC, Site-to-Site VPN, security groups, MQTT, Node-RED, InfluxDB, Grafana, ESP32, Cloudflare Tunnel</dd>
+    <dt>Tools:</dt><dd>Python (Flask, Scapy, scikit-learn), Wireshark, Kali Linux, Nmap, Cisco Packet Tracer, VMware</dd>
+  </dl>
 
-<h2>EDUCATION</h2>
-<div class="entry">
-  <div class="row"><h3>BEng (Hons) Computer Networking and Cloud Security</h3><span>2025 - Sep 2026</span></div>
-  <p>London Metropolitan University, Esoft Metro Campus, Kandy</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Higher National Diploma (HND) in Network Engineering</h3><span>2023 - 2025</span></div>
-  <p>Pearson BTEC, Esoft Metro Campus, Kandy</p>
-</div>
+  <h2>EDUCATION</h2>
+  <div class="entry">
+    <div class="row"><h3>BEng (Hons) Computer Networking and Cloud Security</h3><span class="meta">2025 - Sep 2026</span></div>
+    <p class="sub">London Metropolitan University, Esoft Metro Campus, Kandy</p>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Higher National Diploma (HND) in Network Engineering</h3><span class="meta">2023 - 2025</span></div>
+    <p class="sub">Pearson BTEC, Esoft Metro Campus, Kandy</p>
+  </div>
 
-<h2>PROJECTS</h2>
-<div class="entry">
-  <div class="row"><h3>AI-Powered Predictive Threat Intelligence Platform</h3><span>Final-Year Dissertation</span></div>
-  <ul>
-    <li>Built real-time intrusion detection and prevention using Scapy packet capture and a Gradient Boosting classifier.</li>
-    <li>Added a WAF, automated IPS blocking, multi-channel alerts, SIEM export and a live Flask-SocketIO dashboard.</li>
-  </ul>
-  <p class="tech"><b>Technologies:</b> Python, Flask-SocketIO, Scapy, scikit-learn, SQLite</p>
-  <p class="tech"><b>Code:</b> <a class="nw" href="https://github.com/shamilmohamed-net/threat-intelligence-platform">github.com/shamilmohamed-net/threat-intelligence-platform</a></p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Smart Power Management System</h3><span>IoT Group Project, Group Leader</span></div>
-  <ul>
-    <li>Led a team of five to build ESP32 power monitoring with cloud MQTT messaging, InfluxDB time-series storage, Grafana dashboards and automated Telegram alerts; delivered the report, viva guide, presentation and logbook.</li>
-  </ul>
-  <p class="tech"><b>Technologies:</b> ESP32, HiveMQ Cloud, Node-RED, InfluxDB v2, Grafana, Telegram Bot API</p>
-  <p class="tech"><b>Code:</b> <a class="nw" href="https://github.com/shamilmohamed-net/iot-smart-power-management">github.com/shamilmohamed-net/iot-smart-power-management</a></p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Multi-Zone Enterprise Network Security</h3><span>Cisco Packet Tracer</span></div>
-  <ul>
-    <li>Designed a multi-router network with a Cisco ASA 5506-X, zone-based firewall, OSPFv2 and inter-VLAN routing.</li>
-    <li>Configured NAT/PAT, ACLs, site-to-site IPSec VPN, QoS policy maps and stateful ICMP inspection.</li>
-  </ul>
-</div>
-<div class="entry">
-  <div class="row"><h3>AWS Site-to-Site VPN Deployment</h3><span>Cloud Networking</span></div>
-  <ul>
-    <li>Built an encrypted IPSec VPN between on-premises infrastructure and an AWS VPC through a Virtual Private Gateway, configuring the Customer Gateway, route tables and security groups.</li>
-  </ul>
-</div>
-<div class="entry">
-  <div class="row"><h3>Cybersecurity Home Lab</h3><span>Personal Project</span></div>
-  <ul>
-    <li>Kali Linux lab on VMware for packet capture and IDS/IPS testing, with a Flask dashboard behind Cloudflare Tunnel.</li>
-  </ul>
-</div>
+  <h2>PROJECTS</h2>
+  <div class="entry">
+    <div class="row"><h3>AI-Powered Predictive Threat Intelligence Platform</h3><span class="meta">Final-Year Dissertation</span></div>
+    <ul>
+      <li>Built real-time intrusion detection and prevention using Scapy packet capture and a Gradient Boosting classifier.</li>
+      <li>Added a WAF, automated IPS blocking, multi-channel alerts, SIEM export and a live Flask-SocketIO dashboard.</li>
+    </ul>
+    <p class="tech"><b>Technologies:</b> Python, Flask-SocketIO, Scapy, scikit-learn, SQLite</p>
+    <p class="tech"><b>Code:</b> <a class="nw" href="https://github.com/shamilmohamed-net/threat-intelligence-platform">github.com/shamilmohamed-net/threat-intelligence-platform</a></p>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Smart Power Management System</h3><span class="meta">IoT Group Project, Group Leader</span></div>
+    <ul>
+      <li>Led a team of five to build ESP32 power monitoring with cloud MQTT messaging, InfluxDB time-series storage, Grafana dashboards and automated Telegram alerts; delivered the report, viva guide, presentation and logbook.</li>
+    </ul>
+    <p class="tech"><b>Technologies:</b> ESP32, HiveMQ Cloud, Node-RED, InfluxDB v2, Grafana, Telegram Bot API</p>
+    <p class="tech"><b>Code:</b> <a class="nw" href="https://github.com/shamilmohamed-net/iot-smart-power-management">github.com/shamilmohamed-net/iot-smart-power-management</a></p>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Multi-Zone Enterprise Network Security</h3><span class="meta">Cisco Packet Tracer</span></div>
+    <ul>
+      <li>Designed a multi-router network with a Cisco ASA 5506-X, zone-based firewall, OSPFv2 and inter-VLAN routing.</li>
+      <li>Configured NAT/PAT, ACLs, site-to-site IPSec VPN, QoS policy maps and stateful ICMP inspection.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>AWS Site-to-Site VPN Deployment</h3><span class="meta">Cloud Networking</span></div>
+    <ul>
+      <li>Built an IPSec VPN from on-premises to an AWS VPC using a Virtual Private Gateway and Customer Gateway.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Cybersecurity Home Lab</h3><span class="meta">Personal Project</span></div>
+    <ul>
+      <li>Kali Linux lab on VMware for packet capture and IDS/IPS testing, with a Flask dashboard behind Cloudflare Tunnel.</li>
+    </ul>
+  </div>
 
-<h2>WORK EXPERIENCE</h2>
-<div class="entry">
-  <div class="row"><h3>Data Entry Assistant</h3><span>Jan 2025 - Jul 2025</span></div>
-  <p class="sub">Asian Textiles Pvt Ltd, Kandy</p>
-  <ul>
-    <li>Cross-referenced product and inventory data across internal systems daily, reducing record discrepancies.</li>
-    <li>Worked with warehouse and sales teams on shared records; compiled and verified data for management reports.</li>
-  </ul>
-</div>
-<div class="entry">
-  <div class="row"><h3>Data Entry Clerk</h3><span>Mar 2024 - May 2024</span></div>
-  <p class="sub">Cetrix Global Recruiting Company, Kandy</p>
-  <ul>
-    <li>Applied strict data-security protocols to sensitive candidate information with no confidentiality breaches.</li>
-    <li>Produced structured reports and documentation for HR and client teams, meeting daily processing targets.</li>
-  </ul>
-</div>
+  <h2>WORK EXPERIENCE</h2>
+  <div class="entry">
+    <div class="row"><h3>Data Entry Assistant</h3><span class="meta">Jan 2025 - Jul 2025</span></div>
+    <p class="sub">Asian Textiles Pvt Ltd, Kandy</p>
+    <ul>
+      <li>Cross-referenced product and inventory data across internal systems daily, reducing record discrepancies.</li>
+      <li>Worked with warehouse and sales teams on shared records; compiled and verified data for management reports.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Data Entry Clerk</h3><span class="meta">Mar 2024 - May 2024</span></div>
+    <p class="sub">Cetrix Global Recruiting Company, Kandy</p>
+    <ul>
+      <li>Applied strict data-security protocols to sensitive candidate information with no confidentiality breaches.</li>
+      <li>Produced structured reports and documentation for HR and client teams, meeting daily processing targets.</li>
+    </ul>
+  </div>
 
-<h2>CERTIFICATIONS AND ACTIVITIES</h2>
-<div class="lines">
-  <p>Cisco Certified Network Associate (CCNA 200-301) - In preparation</p>
-  <p>Member, Leo Club of ESU Kandy (Leo District 306 D9) - community service projects and district-level events</p>
-</div>
+  <h2>CERTIFICATIONS AND ACTIVITIES</h2>
+  <div class="lines">
+    <p><b>Cisco Certified Network Associate (CCNA 200-301)</b> - In preparation</p>
+    <p><b>Leo Club of ESU Kandy</b> - Member, Leo District 306 D9: community service projects and district-level events</p>
+  </div>
 
-<h2>REFERENCES</h2>
-<div class="refs">
-  <p>Mr. Dimuthu Thammitage | <a href="mailto:dimuthu@esoft.lk">dimuthu@esoft.lk</a> | <a href="tel:+94773785338">+94 77 378 5338</a></p>
-  <p>Mr. Lakpriya Weerasinghe | <a href="mailto:lakpriya.weerasinghe@esoft.lk">lakpriya.weerasinghe@esoft.lk</a> | <a href="tel:+94772772116">+94 77 277 2116</a></p>
-  <p>Mr. Sudesh Bandara | <a href="mailto:sudesh.bandara@esoft.lk">sudesh.bandara@esoft.lk</a> | <a href="tel:+94782712699">+94 78 271 2699</a></p>
-</div>
+  <h2>REFERENCES</h2>
+  <div class="lines">
+    <p><b>Mr. Dimuthu Thammitage</b> | <a href="mailto:dimuthu@esoft.lk">dimuthu@esoft.lk</a> | <a href="tel:+94773785338">+94 77 378 5338</a></p>
+    <p><b>Mr. Lakpriya Weerasinghe</b> | <a href="mailto:lakpriya.weerasinghe@esoft.lk">lakpriya.weerasinghe@esoft.lk</a> | <a href="tel:+94772772116">+94 77 277 2116</a></p>
+    <p><b>Mr. Sudesh Bandara</b> | <a href="mailto:sudesh.bandara@esoft.lk">sudesh.bandara@esoft.lk</a> | <a href="tel:+94782712699">+94 78 271 2699</a></p>
+  </div>
+</main>
 
 </body>
 </html>
