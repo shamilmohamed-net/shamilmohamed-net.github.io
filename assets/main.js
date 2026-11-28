@@ -2,7 +2,7 @@
 
 // ── Contact form endpoint ────────────────────────────────────────────
 // Replace YOUR_FORM_ID with the ID Formspree gives you (e.g. "xyzabcde").
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
 
 (function () {
   const root = document.documentElement;
