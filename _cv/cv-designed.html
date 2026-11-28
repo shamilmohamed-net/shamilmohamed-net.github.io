@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mohamed Shamil — CV</title>
+<!--
+  Source for Mohamed_Shamil_CV.pdf (one A4 page). Not published: GitHub Pages skips folders starting with "_".
+  Rebuild: open in Edge or Chrome and print to PDF (A4, margins none, background graphics on, headers/footers off),
+  or run headless Edge with --print-to-pdf.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #16181d; --ink-2: #3f4450; --muted: #6b7079; --line: #d8deea; --accent: #1f56d6;
+    --side: #f2f5fb; --side-line: #e0e6f2;
+    --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 210mm; min-height: 297mm; display: grid; grid-template-columns: 64mm 1fr; font-family: var(--sans); font-size: 8.6pt; line-height: 1.42; color: var(--ink); background: #fff; }
+  @media screen { body { margin: 0 auto; box-shadow: 0 0 0 1px #ddd; } }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* Section headings */
+  h2 { display: flex; align-items: center; gap: 7pt; margin: 13pt 0 6pt; font: 600 7.4pt/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h2::after { content: ""; flex: 1; height: .6pt; background: var(--line); }
+
+  /* Sidebar */
+  aside { padding: 12mm 6.5mm 8mm 8.5mm; background: var(--side); border-right: .6pt solid var(--side-line); }
+  aside h2 { color: var(--ink); margin-top: 13pt; }
+  aside h2::after { background: var(--side-line); }
+  .monogram { display: grid; place-items: center; width: 40pt; height: 40pt; border-radius: 9pt; background: var(--ink); color: #fff; font: 700 15pt/1 var(--sans); letter-spacing: -.02em; }
+  .contact li { display: flex; align-items: flex-start; gap: 6pt; font-size: 7.9pt; color: var(--ink); }
+  .contact li + li { margin-top: 4pt; }
+  .contact svg { flex: none; width: 9pt; height: 9pt; margin-top: 1.5pt; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact a, .contact span { overflow-wrap: anywhere; }
+  .edu + .edu { margin-top: 7pt; }
+  .edu h3 { font-size: 8.4pt; font-weight: 600; line-height: 1.3; }
+  .edu p { font-size: 7.7pt; color: var(--ink-2); line-height: 1.35; }
+  .edu .when { margin-top: 1.5pt; font: 500 7pt var(--mono); color: var(--accent); }
+  .skill + .skill { margin-top: 7pt; }
+  .skill h3 { margin-bottom: 3pt; font-size: 7.9pt; font-weight: 600; }
+  .pills { display: flex; flex-wrap: wrap; gap: 2.6pt; }
+  .pills span { padding: 1pt 4.6pt; border: .6pt solid #cdd6ea; border-radius: 7pt; background: #fff; font-size: 7pt; line-height: 1.35; color: var(--ink-2); }
+  .side-item h3 { font-size: 8.2pt; font-weight: 600; line-height: 1.3; }
+  .side-item p { font-size: 7.7pt; color: var(--ink-2); line-height: 1.35; }
+  .side-item .when { margin-top: 1.5pt; font: 500 7pt var(--mono); color: var(--accent); }
+
+  /* Main column */
+  main { padding: 12mm 11mm 6mm 9mm; }
+  main h2 { position: relative; margin-top: 11pt; } /* keeps headings in reading order with the positioned timeline items */
+  h1 { font-size: 25pt; font-weight: 700; line-height: 1; letter-spacing: .005em; text-transform: uppercase; }
+  .role { margin-top: 5pt; font-size: 10.4pt; font-weight: 500; color: var(--accent); }
+  .summary { margin-top: 8pt; font-size: 8.8pt; line-height: 1.5; color: var(--ink-2); }
+
+  /* Projects and experience sit on a thin "network path" with node dots */
+  .path { position: relative; margin-left: 3pt; padding-left: 11pt; border-left: .8pt solid var(--line); }
+  .item { position: relative; break-inside: avoid; }
+  .item + .item { margin-top: 7.5pt; }
+  .item::before { content: ""; position: absolute; left: -14.3pt; top: 3pt; width: 5.4pt; height: 5.4pt; border-radius: 50%; background: #fff; border: 1.3pt solid var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  h3 { font-size: 9.2pt; font-weight: 600; line-height: 1.3; }
+  .tag { flex: none; font: 500 6.9pt var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .org { font-size: 8.3pt; color: var(--ink-2); }
+  .item ul { margin-top: 2pt; padding-left: 9pt; list-style: disc outside; }
+  .item li { padding-left: 1pt; color: var(--ink-2); }
+  .item li + li { margin-top: 1pt; }
+  .item li::marker { color: var(--accent); font-size: .8em; }
+  .stack { margin-top: 2.5pt; font: 400 6.9pt/1.45 var(--mono); color: var(--muted); }
+  .stack a { color: var(--accent); }
+  .refs { position: relative; display: grid; grid-template-columns: max-content max-content max-content; justify-content: space-between; gap: 0 10pt; }
+  .refs h3 { font-size: 8.6pt; }
+  .refs p { font-size: 7.9pt; line-height: 1.4; color: var(--ink-2); }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="monogram" aria-hidden="true">MS</div>
+
+  <h2>Contact</h2>
+  <ul class="contact">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+94765596569">+94 76 559 6569</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Kandy, Sri Lanka</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://shamilmohamed-net.github.io/">shamilmohamed-net.github.io</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/shamil-sham-1082a92a3">linkedin.com/in/<wbr><span class="nowrap">shamil-sham-1082a92a3</span></a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg><a href="https://github.com/shamilmohamed-net">github.com/shamilmohamed-net</a></li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="edu">
+    <h3>BEng (Hons) Computer Networking &amp; Cloud Security</h3>
+    <p>London Metropolitan University · Esoft Metro Campus, Kandy</p>
+    <p class="when">2025 – Sep 2026</p>
+  </div>
+  <div class="edu">
+    <h3>HND in Network Engineering</h3>
+    <p>Pearson BTEC · Esoft Metro Campus, Kandy</p>
+    <p class="when">2023 – 2025</p>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skill">
+    <h3>Networking</h3>
+    <div class="pills"><span>TCP/IP</span><span>VLANs</span><span>Inter-VLAN routing</span><span>OSPFv2</span><span>NAT/PAT</span><span>ACLs</span><span>IPSec VPN</span><span>QoS/MQC</span></div>
+  </div>
+  <div class="skill">
+    <h3>Security</h3>
+    <div class="pills"><span>Palo Alto NGFW</span><span>SSL inspection</span><span>Cisco ASA 5506-X</span><span>Zone-based firewall</span><span>IDS/IPS</span><span>AAA</span><span>Cryptography</span></div>
+  </div>
+  <div class="skill">
+    <h3>Cloud &amp; IoT</h3>
+    <div class="pills"><span>AWS VPC</span><span>Site-to-site VPN</span><span>Security groups</span><span>MQTT (HiveMQ)</span><span>Node-RED</span><span>InfluxDB v2</span><span>Grafana</span><span>ESP32</span><span>Cloudflare Tunnel</span></div>
+  </div>
+  <div class="skill">
+    <h3>Tools</h3>
+    <div class="pills"><span>Python</span><span>Flask</span><span>Scapy</span><span>scikit-learn</span><span>Wireshark</span><span>Kali Linux</span><span>Nmap</span><span>Packet Tracer</span><span>VMware</span></div>
+  </div>
+
+  <h2>Certification</h2>
+  <div class="side-item">
+    <h3>Cisco CCNA 200-301</h3>
+    <p class="when">In preparation</p>
+  </div>
+
+  <h2>Activities</h2>
+  <div class="side-item">
+    <h3>Leo Club of ESU Kandy</h3>
+    <p>Member, Leo District 306 D9. Community service projects and district-level events.</p>
+  </div>
+
+</aside>
+
+<main>
+  <h1>Mohamed Shamil</h1>
+  <p class="role">Network Engineering Graduate | Network Security &amp; IT Support</p>
+  <p class="summary">BEng (Hons) Computer Networking and Cloud Security graduate from London Metropolitan University, with hands-on project work in secure network design, firewalls, site-to-site VPN, cloud networking and machine-learning intrusion detection. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
+
+  <h2>Projects</h2>
+  <div class="path">
+    <div class="item">
+      <div class="row"><h3>AI-Powered Predictive Threat Intelligence Platform</h3><span class="tag">Dissertation</span></div>
+      <ul>
+        <li>Built real-time intrusion detection and prevention for banking and IT environments, using Scapy packet capture and a Gradient Boosting classifier.</li>
+        <li>Added WAF middleware, automated IPS blocking, multi-channel alerts, SIEM export and a live Flask-SocketIO dashboard, and security-reviewed the code before publishing it.</li>
+      </ul>
+      <p class="stack">Python · Flask-SocketIO · Scapy · scikit-learn · SQLite<br><a href="https://github.com/shamilmohamed-net/threat-intelligence-platform">github.com/shamilmohamed-net/threat-intelligence-platform</a></p>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Smart Power Management System</h3><span class="tag">IoT · Group leader</span></div>
+      <ul>
+        <li>Led a team of five to build ESP32 power monitoring with cloud MQTT messaging, <span class="nowrap">time-series</span> storage, real-time dashboards and automated Telegram alerts.</li>
+        <li>Delivered the report, viva guide, presentation and logbook.</li>
+      </ul>
+      <p class="stack">ESP32 (Wokwi) · HiveMQ Cloud · Node-RED · InfluxDB v2 · Grafana · Telegram Bot API<br><a href="https://github.com/shamilmohamed-net/iot-smart-power-management">github.com/shamilmohamed-net/iot-smart-power-management</a></p>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Multi-Zone Enterprise Network Security</h3><span class="tag">Network security</span></div>
+      <ul>
+        <li>Designed a multi-router enterprise network with a Cisco ASA 5506-X, zone-based firewall, OSPFv2 and inter-VLAN routing.</li>
+        <li>Configured NAT/PAT, ACLs, site-to-site IPSec VPN, QoS policy maps and stateful ICMP inspection.</li>
+      </ul>
+      <p class="stack">Cisco Packet Tracer · ASA 5506-X · ZBF · OSPFv2 · IPSec · NAT/PAT · ACLs · QoS</p>
+    </div>
+    <div class="item">
+      <div class="row"><h3>AWS Site-to-Site VPN Deployment</h3><span class="tag">Cloud</span></div>
+      <ul>
+        <li>Built an encrypted IPSec tunnel between on-premises infrastructure and an AWS VPC through a Virtual Private Gateway, with the Customer Gateway, route tables and security groups configured for least-privilege access.</li>
+      </ul>
+      <p class="stack">AWS VPC · VGW · Customer Gateway · IPSec · Route tables · Security groups</p>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Cybersecurity Home Lab</h3><span class="tag">Personal · Ongoing</span></div>
+      <ul>
+        <li>Virtualised Kali Linux lab on VMware Workstation for packet capture, traffic analysis and IDS/IPS testing, with the dashboard published through Cloudflare Tunnel so no inbound ports are open.</li>
+      </ul>
+      <p class="stack">Kali Linux · VMware · Wireshark · Scapy · Npcap · Flask · Cloudflare Tunnel</p>
+    </div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="path">
+    <div class="item">
+      <div class="row"><h3>Data Entry Assistant</h3><span class="tag">Jan 2025 – Jul 2025</span></div>
+      <p class="org">Asian Textiles Pvt Ltd, Kandy</p>
+      <ul>
+        <li>Cross-referenced product and inventory data across internal systems daily, reducing record discrepancies and improving order-tracking accuracy.</li>
+        <li>Worked with warehouse and sales teams on shared records, and compiled and verified operational data for management reporting.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Data Entry Clerk</h3><span class="tag">Mar 2024 – May 2024</span></div>
+      <p class="org">Cetrix Global Recruiting Company, Kandy</p>
+      <ul>
+        <li>Applied strict data-security protocols to sensitive candidate information, with no confidentiality breaches.</li>
+        <li>Produced structured reports and documentation for HR and client teams, meeting daily processing targets.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>References</h2>
+  <div class="refs">
+    <div><h3>Mr. Dimuthu Thammitage</h3><p><a href="mailto:dimuthu@esoft.lk">dimuthu@esoft.lk</a></p><p><a href="tel:+94773785338">+94 77 378 5338</a></p></div>
+    <div><h3>Mr. Lakpriya Weerasinghe</h3><p><a href="mailto:lakpriya.weerasinghe@esoft.lk">lakpriya.weerasinghe@esoft.lk</a></p><p><a href="tel:+94772772116">+94 77 277 2116</a></p></div>
+    <div><h3>Mr. Sudesh Bandara</h3><p><a href="mailto:sudesh.bandara@esoft.lk">sudesh.bandara@esoft.lk</a></p><p><a href="tel:+94782712699">+94 78 271 2699</a></p></div>
+  </div>
+</main>
+
+</body>
+</html>
