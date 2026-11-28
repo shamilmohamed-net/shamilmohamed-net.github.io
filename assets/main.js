@@ -7,20 +7,16 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
 (function () {
   const root = document.documentElement;
 
-  // Theme: saved choice → system preference → light
+  // Theme: saved choice, otherwise dark
   function savedTheme() {
     try { return localStorage.getItem("theme"); } catch (e) { return null; }
   }
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
     const btn = document.getElementById("themeBtn");
-    if (btn) {
-      btn.textContent = t === "dark" ? "☀" : "☾";
-      btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    }
+    if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
   }
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(savedTheme() || (prefersDark ? "dark" : "light"));
+  applyTheme(savedTheme() || "dark");
 
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(root.getAttribute("data-theme"));
@@ -36,9 +32,14 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
     const menuBtn = document.getElementById("menuBtn");
     const menu = document.getElementById("menu");
     if (menuBtn && menu) {
-      menuBtn.addEventListener("click", function () { menu.classList.toggle("open"); });
+      const setMenu = function (open) {
+        menu.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
       menu.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () { menu.classList.remove("open"); });
+        a.addEventListener("click", function () { setMenu(false); });
       });
     }
 
@@ -46,11 +47,38 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
     const yr = document.getElementById("year");
     if (yr) yr.textContent = new Date().getFullYear();
 
+    // Network map: highlight the selected node's link and describe the project
+    const map = document.getElementById("netmap");
+    const mapCap = document.getElementById("netmapCaption");
+    if (map && mapCap) {
+      const capDefault = mapCap.innerHTML;
+      const clear = function () {
+        map.querySelectorAll(".on").forEach(function (el) { el.classList.remove("on"); });
+      };
+      map.querySelectorAll(".node").forEach(function (node) {
+        const show = function () {
+          clear();
+          node.classList.add("on");
+          const link = document.getElementById(node.getAttribute("data-link"));
+          if (link) link.classList.add("on");
+          const title = document.createElement("b");
+          title.textContent = node.getAttribute("data-title");
+          mapCap.replaceChildren(title, document.createTextNode(node.getAttribute("data-desc")));
+        };
+        node.addEventListener("mouseenter", show);
+        node.addEventListener("focus", show);
+      });
+      const reset = function () { clear(); mapCap.innerHTML = capDefault; };
+      map.addEventListener("mouseleave", reset);
+      map.addEventListener("focusout", function (e) { if (!map.contains(e.relatedTarget)) reset(); });
+    }
+
     // Contact form
     const form = document.getElementById("contactForm");
     if (!form) return;
     const status = document.getElementById("formStatus");
     const submitBtn = form.querySelector("button[type=submit]");
+    const submitLabel = submitBtn.textContent;
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -84,7 +112,7 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
         status.className = "err";
         status.textContent = "Network error. Please check your connection or email me directly.";
       } finally {
-        submitBtn.disabled = false; submitBtn.textContent = "Send Message";
+        submitBtn.disabled = false; submitBtn.textContent = submitLabel;
       }
     });
   });

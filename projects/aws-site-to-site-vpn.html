@@ -5,32 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AWS Site-to-Site VPN Deployment | Mohamed Shamil</title>
 <meta name="description" content="Encrypted IPSec connectivity between an on-premises network and an AWS VPC.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/main.js"></script>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="../index.html">MOHAMED SHAMIL</a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html">Mohamed Shamil</a>
   <div class="nav-right">
-    <ul id="menu">
+    <ul class="nav-links" id="menu">
       <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#certifications">Certifications</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
-    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div></nav>
-<header class="hero small"><div class="wrap">
-  <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
+<header class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span>Cloud</p>
   <h1>AWS Site-to-Site VPN Deployment</h1>
-  <div class="role">Cloud Infrastructure · Hybrid Networking</div>
-  <div class="facts"><span>AWS VPC</span><span>IPSec encryption</span><span>Hybrid cloud</span><span>Least-privilege access</span></div>
+  <p class="role">Cloud infrastructure · Hybrid networking</p>
+  <ul class="facts"><li>AWS VPC</li><li>IPSec encryption</li><li>Hybrid cloud</li><li>Least-privilege access</li></ul>
 </div></header>
-<section><div class="wrap content">
+<main id="main" class="wrap doc">
 <article>
 <h2>Overview</h2>
 <p>Many organisations run some systems on their own premises and others in the cloud. This project connects an on-premises network to a private Amazon Web Services network (a VPC) over an encrypted IPSec tunnel, so the two behave like one private network without exposing traffic to the internet.</p>
@@ -54,16 +57,14 @@
 </ol>
 <h2>What I learned</h2>
 <p>How cloud networking maps onto traditional networking concepts, why IP planning matters before building, and how security groups enforce least-privilege access in the cloud.</p>
-<div class="next-prev"><a class="btn outline" href="enterprise-network.html">← Multi-Zone Enterprise Network Security</a><a class="btn outline" href="home-lab.html">Cybersecurity Home Lab →</a></div>
+<nav class="pager" aria-label="More projects"><a class="prev" href="enterprise-network.html"><span class="label">Previous project</span>Multi-Zone Enterprise Network Security</a><a class="next" href="home-lab.html"><span class="label">Next project</span>Cybersecurity Home Lab</a></nav>
 </article>
-<aside><div class="card">
-  <h3>Technologies</h3>
-  <div class="tags"><span class="tag">AWS VPC</span><span class="tag">Virtual Private Gateway</span><span class="tag">Customer Gateway</span><span class="tag">IPSec VPN</span><span class="tag">Route Tables</span><span class="tag">Security Groups</span></div>
-  <h3>My role</h3>
-  <p style="font-size:.9rem">Planned the addressing, built the AWS and on-premises configuration and tested the connection end to end.</p>
+<aside><div class="meta">
+  <div class="meta-block"><h3 class="label">Stack</h3><ul><li>AWS VPC</li><li>Virtual Private Gateway</li><li>Customer Gateway</li><li>IPSec VPN</li><li>Route tables</li><li>Security groups</li></ul></div>
+  <div class="meta-block"><h3 class="label">My role</h3><p>Planned the addressing, built the AWS and on-premises configuration and tested the connection end to end.</p></div>
   
 </div></aside>
-</div></section>
-<footer>© <span id="year">2026</span> Mohamed Shamil · <a href="../index.html">Back to home</a></footer>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© <span id="year">2026</span> Mohamed Shamil</span><a href="../index.html">Back to home</a></div></footer>
 </body>
 </html>
