@@ -51,62 +51,133 @@
     </div>
   </div>
   <figure class="topo">
-    <svg id="netmap" viewBox="0 0 520 390" role="group" aria-labelledby="netmapTitle">
-      <title id="netmapTitle">Network map of my projects. Each node opens a case study.</title>
-      <circle class="orbit" cx="260" cy="215" r="160"/>
-      <circle class="orbit faint" cx="260" cy="215" r="100"/>
+   <div class="topo-stage">
+    <svg id="netmap" viewBox="0 0 560 440" role="group" aria-labelledby="netmapTitle netmapDesc">
+      <title id="netmapTitle">Network map of my projects</title>
+      <desc id="netmapDesc">Traffic from the internet passes a firewall into my core router, which connects to each of my projects. Select a device to open its case study.</desc>
       <g aria-hidden="true">
-        <path class="link" id="l-ids" d="M260 215 L260 55"/>
-        <path class="link" id="l-fw" d="M260 215 L412 166"/>
-        <path class="link" id="l-cloud" d="M260 215 L354 344"/>
-        <path class="link" id="l-iot" d="M260 215 L166 344"/>
-        <path class="link" id="l-lab" d="M260 215 L108 166"/>
+        <path class="link" id="lk-wan" d="M280 56 V100"/>
+        <path class="link" id="lk-fw" d="M280 134 V184"/>
+        <path class="link span" id="lk-ids" d="M250 214 H132"/>
+        <path class="link" id="lk-ent" d="M280 244 V322"/>
+        <path class="link" id="lk-lab" d="M255 230 L100 329"/>
+        <path class="link" id="lk-iot" d="M304 231 L440 328"/>
+        <path class="link thin" id="lk-vlan" d="M280 362 V370 M236 370 H324 M236 370 V376 M280 370 V376 M324 370 V376"/>
+        <path class="link block" id="lk-block" d="M112 194 C112 140 160 117 226 117"/>
+        <path class="link cf" id="lk-cf" d="M60 342 C0 300 0 80 238 44"/>
+        <rect class="pipe" id="lk-ipsec" x="336" y="109" width="88" height="16" rx="8"/>
+        <text class="lbl" x="288" y="84">WAN</text>
+        <text class="lbl" x="191" y="207" text-anchor="middle">SPAN</text>
+        <text class="lbl" x="288" y="292">OSPFv2</text>
+        <text class="lbl" x="382" y="272">MQTT</text>
+        <text class="lbl amber" x="380" y="100" text-anchor="middle">IPSec</text>
+        <text class="lbl red" dy="-4"><textPath href="#lk-block" startOffset="24%">auto-block</textPath></text>
+        <text class="lbl green" dy="11"><textPath href="#lk-cf" startOffset="30%">cloudflare tunnel</textPath></text>
       </g>
       <g class="packets" aria-hidden="true">
-        <circle r="3"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 215 L260 55"/></circle>
-        <circle r="3"><animateMotion dur="3.1s" begin="-1.2s" repeatCount="indefinite" path="M412 166 L260 215"/></circle>
-        <circle r="3"><animateMotion dur="2.8s" begin="-0.6s" repeatCount="indefinite" path="M260 215 L354 344"/></circle>
-        <circle r="3"><animateMotion dur="3.3s" begin="-2s" repeatCount="indefinite" path="M166 344 L260 215"/></circle>
-        <circle r="3"><animateMotion dur="2.9s" begin="-1.5s" repeatCount="indefinite" path="M260 215 L108 166"/></circle>
+        <circle class="pk" r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M280 46 V214"/></circle>
+        <circle class="pk" r="2.6"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M280 46 V214"/></circle>
+        <circle class="pk red" r="2.8" opacity="0">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M280 46 V98" keyPoints="0;0;1;1" keyTimes="0;0.15;0.4;1" calcMode="linear"/>
+          <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.15;0.4;0.41;1"/>
+        </circle>
+        <circle class="pk red" r="2.4" opacity="0">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M112 194 C112 140 160 117 226 117" keyPoints="0;0;1;1" keyTimes="0;0.08;0.36;1" calcMode="linear"/>
+          <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.36;0.37;1"/>
+        </circle>
+        <circle class="deny-ring" cx="280" cy="100" r="4" opacity="0">
+          <animate attributeName="r" dur="4s" repeatCount="indefinite" values="4;4;16;16" keyTimes="0;0.4;0.62;1"/>
+          <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.39;0.41;0.62;1"/>
+        </circle>
+        <text class="deny-t" x="272" y="94" text-anchor="end" opacity="0">DENY<animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.42;0.72;0.76;1"/></text>
+        <circle class="pk" r="2.2"><animateMotion dur="1.8s" repeatCount="indefinite" path="M250 214 H132"/></circle>
+        <circle class="pk" r="2.4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M280 214 V342"/></circle>
+        <circle class="pk" r="2.4"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M280 342 V214"/></circle>
+        <circle class="pk" r="2.4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M460 342 L280 214"/></circle>
+        <circle class="pk" r="2.4"><animateMotion dur="2.8s" begin="-0.7s" repeatCount="indefinite" path="M280 214 L80 342"/></circle>
+        <circle class="pk green" r="2.4"><animateMotion dur="3.6s" repeatCount="indefinite" path="M60 342 C0 300 0 80 238 44"/></circle>
+        <circle class="pk amber" r="2.4"><animateMotion dur="1.9s" repeatCount="indefinite" path="M334 117 H426"/></circle>
+        <circle class="pk amber" r="2.4"><animateMotion dur="1.9s" begin="-0.95s" repeatCount="indefinite" path="M426 117 H334"/></circle>
       </g>
       <g aria-hidden="true">
-        <circle class="pulse" cx="260" cy="215" r="40"/>
-        <circle class="core-ring" cx="260" cy="215" r="50"/>
-        <circle class="core-dot" cx="260" cy="215" r="40"/>
-        <text class="core-text" x="260" y="222" text-anchor="middle">MS</text>
+        <path class="inet" d="M240 56 H322 A16 16 0 0 0 322 24 A22 22 0 0 0 282 14 A18 18 0 0 0 250 24 A16 16 0 0 0 240 56 Z"/>
+        <text class="inet-t" x="281" y="43" text-anchor="middle">INTERNET</text>
+        <rect class="dev" x="226" y="100" width="108" height="34" rx="7"/>
+        <path class="fw-ico" d="M238 108 H260 V126 H238 Z M238 114 H260 M238 120 H260 M249 108 V114 M244 114 V120 M254 114 V120 M249 120 V126"/>
+        <text class="dev-label" x="268" y="121">FIREWALL</text>
+        <circle class="pulse" cx="280" cy="214" r="30"/>
+        <circle class="core-ring" cx="280" cy="214" r="38"/>
+        <circle class="core-dot" cx="280" cy="214" r="30"/>
+        <path class="router" d="M285 209 L296 198 M290 198 H296 V204 M275 219 L264 230 M264 224 V230 H270 M264 198 L275 209 M275 203 V209 H269 M296 230 L285 219 M285 225 V219 H291"/>
+        <text class="dev-label" x="324" y="208">MS-CORE</text>
+        <text class="dev-sub" x="324" y="221">core router</text>
+        <circle class="lock-bg" cx="380" cy="117" r="9"/>
+        <path class="lock" d="M376 116.5 H384 V122 H376 Z M377.5 116.5 V114.5 A2.5 2.5 0 0 1 382.5 114.5 V116.5"/>
       </g>
-      <a class="node" href="projects/threat-intelligence.html" data-link="l-ids" data-title="AI-Powered Predictive Threat Intelligence Platform" data-desc="Real-time machine-learning intrusion detection and prevention, with automatic blocking of malicious sources. My dissertation." aria-label="Threat intelligence platform: open the case study">
-        <rect x="176" y="31" width="168" height="48" rx="10"/>
-        <text class="n-tag" x="192" y="51">IDS / IPS</text>
-        <text class="n-title" x="192" y="68">Threat intelligence</text>
-        <circle class="n-dot" cx="328" cy="47" r="3.5"/>
+      <a class="node" id="n-ids" href="projects/threat-intelligence.html" data-link="lk-ids lk-block" data-key="threat-intel" data-title="AI-Powered Predictive Threat Intelligence Platform" data-desc="Real-time machine-learning intrusion detection and prevention. Malicious sources are blocked automatically. My dissertation." aria-label="Threat intelligence platform: open the case study">
+        <rect class="hit" x="40" y="190" width="144" height="84"/>
+        <rect class="dev-box" x="92" y="194" width="40" height="40" rx="9"/>
+        <circle class="led" cx="98" cy="200" r="2.4"/>
+        <path class="ico" d="M112 202 L121 205.5 V212.5 C121 219 117 223 112 225 C107 223 103 219 103 212.5 V205.5 Z M108 213.5 L111 216.5 L116.5 210.5"/>
+        <text class="n-tag" x="112" y="252" text-anchor="middle">IDS / IPS</text>
+        <text class="n-title" x="112" y="267" text-anchor="middle">Threat intelligence</text>
       </a>
-      <a class="node" href="projects/enterprise-network.html" data-link="l-fw" data-title="Multi-Zone Enterprise Network Security" data-desc="A Cisco ASA at the perimeter, a zone-based firewall between internal zones, and IPSec VPN between sites." aria-label="Enterprise network security: open the case study">
-        <rect x="328" y="142" width="168" height="48" rx="10"/>
-        <text class="n-tag" x="344" y="162">FIREWALLS</text>
-        <text class="n-title" x="344" y="179">Enterprise network</text>
-        <circle class="n-dot" cx="480" cy="158" r="3.5"/>
+      <a class="node" id="n-aws" href="projects/aws-site-to-site-vpn.html" data-link="lk-ipsec" data-key="aws-vpn" data-title="AWS Site-to-Site VPN Deployment" data-desc="Encrypted IPSec tunnels between an on-premises network and an AWS VPC, using a Virtual Private Gateway and a Customer Gateway." aria-label="AWS site-to-site VPN: open the case study">
+        <rect class="hit" x="408" y="90" width="124" height="92"/>
+        <path class="aws" d="M434 140 H506 A14 14 0 0 0 506 112 A20 20 0 0 0 470 103 A16 16 0 0 0 442 112 A14 14 0 0 0 434 140 Z"/>
+        <text class="aws-t" x="470" y="130" text-anchor="middle">AWS VPC</text>
+        <text class="n-tag" x="470" y="160" text-anchor="middle">AWS CLOUD</text>
+        <text class="n-title" x="470" y="175" text-anchor="middle">Site-to-site VPN</text>
       </a>
-      <a class="node" href="projects/aws-site-to-site-vpn.html" data-link="l-cloud" data-title="AWS Site-to-Site VPN Deployment" data-desc="Encrypted IPSec tunnels between an on-premises network and an AWS VPC." aria-label="AWS site-to-site VPN: open the case study">
-        <rect x="270" y="320" width="168" height="48" rx="10"/>
-        <text class="n-tag" x="286" y="340">AWS CLOUD</text>
-        <text class="n-title" x="286" y="357">Site-to-site VPN</text>
-        <circle class="n-dot" cx="422" cy="336" r="3.5"/>
+      <a class="node" id="n-ent" href="projects/enterprise-network.html" data-link="lk-ent lk-vlan" data-key="enterprise-network" data-title="Multi-Zone Enterprise Network Security" data-desc="A Cisco ASA at the perimeter, a zone-based firewall between internal zones, VLAN segmentation and site-to-site IPSec, routed with OSPFv2." aria-label="Enterprise network security: open the case study">
+        <rect class="hit" x="206" y="318" width="148" height="116"/>
+        <rect class="dev-box" x="260" y="322" width="40" height="40" rx="9"/>
+        <circle class="led" cx="266" cy="328" r="2.4"/>
+        <path class="ico" d="M269 337 H291 M286 332.5 L291 337 L286 341.5 M291 348 H269 M274 343.5 L269 348 L274 352.5"/>
+        <rect class="vlan" x="216" y="376" width="40" height="16" rx="8"/>
+        <rect class="vlan" x="260" y="376" width="40" height="16" rx="8"/>
+        <rect class="vlan" x="304" y="376" width="40" height="16" rx="8"/>
+        <text class="vlan-t" x="236" y="386.5" text-anchor="middle">VLAN 10</text>
+        <text class="vlan-t" x="280" y="386.5" text-anchor="middle">VLAN 20</text>
+        <text class="vlan-t" x="324" y="386.5" text-anchor="middle">VLAN 30</text>
+        <text class="n-tag" x="280" y="412" text-anchor="middle">ENTERPRISE</text>
+        <text class="n-title" x="280" y="427" text-anchor="middle">Multi-zone network</text>
       </a>
-      <a class="node" href="projects/iot-power-management.html" data-link="l-iot" data-title="Smart Power Management System" data-desc="ESP32 readings over MQTT into InfluxDB and Grafana, with Telegram alerts. I led the team of five." aria-label="Smart power management system: open the case study">
-        <rect x="82" y="320" width="168" height="48" rx="10"/>
-        <text class="n-tag" x="98" y="340">IOT</text>
-        <text class="n-title" x="98" y="357">Smart power system</text>
-        <circle class="n-dot" cx="234" cy="336" r="3.5"/>
+      <a class="node" id="n-lab" href="projects/home-lab.html" data-link="lk-lab lk-cf" data-key="home-lab" data-title="Cybersecurity Home Lab" data-desc="A Kali Linux lab for packet capture, traffic analysis and IDS/IPS testing. Published through Cloudflare Tunnel, so no inbound ports are open." aria-label="Cybersecurity home lab: open the case study">
+        <rect class="hit" x="16" y="318" width="128" height="84"/>
+        <rect class="dev-box" x="60" y="322" width="40" height="40" rx="9"/>
+        <circle class="led" cx="66" cy="328" r="2.4"/>
+        <path class="ico" d="M70 333 H90 V340 H70 Z M70 344 H90 V351 H70 Z M80 336.5 H86 M80 347.5 H86"/>
+        <circle class="ico-fill" cx="74" cy="336.5" r="1.2"/>
+        <circle class="ico-fill" cx="74" cy="347.5" r="1.2"/>
+        <text class="n-tag" x="80" y="380" text-anchor="middle">HOME LAB</text>
+        <text class="n-title" x="80" y="395" text-anchor="middle">Cybersecurity lab</text>
       </a>
-      <a class="node" href="projects/home-lab.html" data-link="l-lab" data-title="Cybersecurity Home Lab" data-desc="A Kali Linux lab for packet analysis and IDS/IPS testing, published through Cloudflare Tunnel." aria-label="Cybersecurity home lab: open the case study">
-        <rect x="24" y="142" width="168" height="48" rx="10"/>
-        <text class="n-tag" x="40" y="162">HOME LAB</text>
-        <text class="n-title" x="40" y="179">Cybersecurity lab</text>
-        <circle class="n-dot" cx="176" cy="158" r="3.5"/>
+      <a class="node" id="n-iot" href="projects/iot-power-management.html" data-link="lk-iot" data-key="iot-power" data-title="Smart Power Management System" data-desc="ESP32 power readings over MQTT into InfluxDB and Grafana, with Telegram alerts. I led the team of five." aria-label="Smart power management system: open the case study">
+        <rect class="hit" x="392" y="318" width="136" height="84"/>
+        <rect class="dev-box" x="440" y="322" width="40" height="40" rx="9"/>
+        <circle class="led" cx="446" cy="328" r="2.4"/>
+        <path class="ico" d="M449 339 H463 V353 H449 Z M452 336 V339 M456 336 V339 M460 336 V339 M452 353 V356 M456 353 V356 M460 353 V356 M446 342 H449 M446 346 H449 M446 350 H449 M463 342 H466 M463 346 H466 M463 350 H466 M467 333 A5 5 0 0 1 472 338 M467 328 A10 10 0 0 1 477 338"/>
+        <text class="n-tag" x="460" y="380" text-anchor="middle">IOT · ESP32</text>
+        <text class="n-title" x="460" y="395" text-anchor="middle">Smart power system</text>
       </a>
     </svg>
-    <figcaption id="netmapCaption" aria-live="polite"><b>Network map of my projects</b>Point at a node to see the project, and click it to read the case study.</figcaption>
+   </div>
+    <figcaption class="term">
+      <div class="term-head"><span>ms-core console</span><span class="up">5/5 links up</span></div>
+      <div class="term-body" id="netmapCaption">
+        <p><span class="prompt">ms-core#</span>show cdp neighbors</p>
+        <div class="trows">
+          <div class="trow th"><span>Device</span><span>Platform</span><span>Link</span></div>
+          <a class="trow" href="projects/threat-intelligence.html" data-node="n-ids"><span>THREAT-INTEL</span><span>IDS/IPS</span><span>SPAN</span></a>
+          <a class="trow" href="projects/enterprise-network.html" data-node="n-ent"><span>ENTERPRISE</span><span>ASA + ZBF</span><span>OSPFv2</span></a>
+          <a class="trow" href="projects/aws-site-to-site-vpn.html" data-node="n-aws"><span>AWS-VPC</span><span>VGW</span><span>IPSec</span></a>
+          <a class="trow" href="projects/iot-power-management.html" data-node="n-iot"><span>IOT-POWER</span><span>ESP32</span><span>MQTT</span></a>
+          <a class="trow" href="projects/home-lab.html" data-node="n-lab"><span>HOME-LAB</span><span>Kali Linux</span><span>CF Tunnel</span></a>
+        </div>
+      </div>
+      <div class="term-legend" aria-hidden="true"><span class="lg allow">allowed</span><span class="lg deny">blocked</span><span class="lg enc">IPSec</span><span class="lg tun">tunnel</span></div>
+    </figcaption>
   </figure>
  </div>
   <dl class="glance" aria-label="At a glance">

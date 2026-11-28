@@ -47,30 +47,81 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewagld";
     const yr = document.getElementById("year");
     if (yr) yr.textContent = new Date().getFullYear();
 
-    // Network map: highlight the selected node's link and describe the project
+    // Network map: highlight a device and its links, and show it in the router console
     const map = document.getElementById("netmap");
-    const mapCap = document.getElementById("netmapCaption");
-    if (map && mapCap) {
-      const capDefault = mapCap.innerHTML;
-      const clear = function () {
+    const term = document.getElementById("netmapCaption");
+    if (map && term) {
+      const fig = map.closest(".topo") || map;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const defaultConsole = term.innerHTML;
+      let typing = null;
+      let current = null;
+
+      const highlight = function (node) {
         map.querySelectorAll(".on").forEach(function (el) { el.classList.remove("on"); });
+        if (!node) return;
+        node.classList.add("on");
+        (node.getAttribute("data-link") || "").split(" ").forEach(function (id) {
+          const el = id && document.getElementById(id);
+          if (el) el.classList.add("on");
+        });
       };
+      const para = function (cls, text) {
+        const p = document.createElement("p");
+        p.className = cls;
+        p.textContent = text;
+        return p;
+      };
+      const showDevice = function (node) {
+        if (current === node) return;
+        current = node;
+        highlight(node);
+        clearInterval(typing);
+        const command = "show project " + node.getAttribute("data-key");
+        const line = document.createElement("p");
+        const prompt = document.createElement("span");
+        prompt.className = "prompt";
+        prompt.textContent = "ms-core#";
+        const cmd = document.createElement("span");
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        line.append(prompt, cmd, cursor);
+        const meta = para("t-meta", "status ");
+        const up = document.createElement("span");
+        up.className = "ok";
+        up.textContent = "up";
+        meta.append(up, " · click the device to open the case study");
+        const output = [para("t-title", node.getAttribute("data-title")), para("t-desc", node.getAttribute("data-desc")), meta];
+        term.replaceChildren(line);
+        if (reduceMotion) { cmd.textContent = command; term.append(...output); return; }
+        let i = 0;
+        typing = setInterval(function () {
+          i += 1;
+          cmd.textContent = command.slice(0, i);
+          if (i >= command.length) { clearInterval(typing); term.append(...output); }
+        }, 18);
+      };
+      const reset = function () {
+        clearInterval(typing);
+        current = null;
+        highlight(null);
+        term.innerHTML = defaultConsole;
+      };
+
       map.querySelectorAll(".node").forEach(function (node) {
-        const show = function () {
-          clear();
-          node.classList.add("on");
-          const link = document.getElementById(node.getAttribute("data-link"));
-          if (link) link.classList.add("on");
-          const title = document.createElement("b");
-          title.textContent = node.getAttribute("data-title");
-          mapCap.replaceChildren(title, document.createTextNode(node.getAttribute("data-desc")));
-        };
-        node.addEventListener("mouseenter", show);
-        node.addEventListener("focus", show);
+        node.addEventListener("mouseenter", function () { showDevice(node); });
+        node.addEventListener("focus", function () { showDevice(node); });
       });
-      const reset = function () { clear(); mapCap.innerHTML = capDefault; };
-      map.addEventListener("mouseleave", reset);
-      map.addEventListener("focusout", function (e) { if (!map.contains(e.relatedTarget)) reset(); });
+      // Rows in the console's neighbour table light up their device on the map
+      const rowTarget = function (e) {
+        const row = e.target.closest && e.target.closest(".trow[data-node]");
+        if (row) highlight(document.getElementById(row.getAttribute("data-node")));
+      };
+      term.addEventListener("mouseover", rowTarget);
+      term.addEventListener("focusin", rowTarget);
+      term.addEventListener("mouseleave", function () { if (!current) highlight(null); });
+      fig.addEventListener("mouseleave", reset);
+      fig.addEventListener("focusout", function (e) { if (!fig.contains(e.relatedTarget)) reset(); });
     }
 
     // Contact form
