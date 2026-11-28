@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mohamed Shamil — CV</title>
+<!--
+  Source for Mohamed_Shamil_CV.pdf (A4). Not published: GitHub Pages skips folders starting with "_".
+  To rebuild the PDF, print this page to PDF with background graphics on and headers/footers off,
+  or run headless Edge with --print-to-pdf (see the commit that added this file).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  :root {
+    --ink: #16181d; --ink-2: #41454d; --muted: #6b7079; --line: #dcdcd5; --accent: #1f56d6;
+    --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--sans); font-size: 9.4pt; line-height: 1.45; color: var(--ink); background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 15mm 16mm; } }
+
+  /* Header */
+  header { padding-bottom: 10pt; border-bottom: 1.2pt solid var(--ink); }
+  h1 { font-size: 25pt; font-weight: 700; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+  .role { margin-top: 5pt; font-size: 11pt; font-weight: 500; color: var(--accent); }
+  .contact { margin-top: 7pt; font-size: 8.8pt; color: var(--ink); }
+  .contact + .contact { margin-top: 2pt; }
+  .contact .sep { margin: 0 6pt; color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+
+  /* Sections */
+  section { margin-top: 12pt; }
+  h2 { margin-bottom: 6pt; padding-bottom: 3pt; border-bottom: .6pt solid var(--line); font-family: var(--mono); font-size: 7.6pt; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  p { color: var(--ink-2); }
+  .summary { font-size: 9.6pt; line-height: 1.5; }
+
+  .entry { break-inside: avoid; }
+  .entry + .entry { margin-top: 8pt; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  h3 { font-size: 9.8pt; font-weight: 600; line-height: 1.35; }
+  h3 .sub { font-weight: 400; color: var(--ink-2); }
+  .when { flex: none; font-family: var(--mono); font-size: 7.8pt; color: var(--muted); }
+  .org { color: var(--ink-2); }
+  .tags { margin-top: 1pt; font-family: var(--mono); font-size: 7.4pt; letter-spacing: .02em; color: var(--accent); }
+  ul { margin-top: 3pt; padding-left: 11pt; }
+  li { color: var(--ink-2); }
+  li + li { margin-top: 1.5pt; }
+  li::marker { color: var(--muted); }
+  .meta { margin-top: 3pt; font-size: 8.4pt; color: var(--ink-2); }
+  .meta b { margin-right: 4pt; font-family: var(--mono); font-size: 7pt; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .meta a { color: var(--ink); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 22mm 1fr; gap: 3pt 10pt; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink-2); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mohamed Shamil</h1>
+  <p class="role">Network Engineering Graduate | Network Security &amp; IT Support</p>
+  <p class="contact"><a href="tel:+94765596569">+94 76 559 6569</a><span class="sep">·</span><a href="mailto:shamilmohamed.am@gmail.com">shamilmohamed.am@gmail.com</a><span class="sep">·</span><span>Kandy, Sri Lanka</span></p>
+  <p class="contact"><a href="https://shamilmohamed-net.github.io/">shamilmohamed-net.github.io</a><span class="sep">·</span><a href="https://www.linkedin.com/in/shamil-sham-1082a92a3">linkedin.com/in/shamil-sham-1082a92a3</a><span class="sep">·</span><a href="https://github.com/shamilmohamed-net">github.com/shamilmohamed-net</a></p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">Network engineering graduate with a BEng (Hons) in Computer Networking and Cloud Security from London Metropolitan University. Project work covers secure network design with a Cisco ASA and zone-based firewalls, <span class="nowrap">site-to-site</span> IPSec VPN into AWS, IoT monitoring over MQTT, and a machine-learning intrusion detection and prevention system developed as a final-year dissertation. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head"><h3>BEng (Hons) Computer Networking &amp; Cloud Security</h3><span class="when">2025 – Sep 2026</span></div>
+    <p class="org">London Metropolitan University · Esoft Metro Campus, Kandy</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>Higher National Diploma (HND) in Network Engineering</h3><span class="when">2023 – 2025</span></div>
+    <p class="org">Pearson BTEC · Esoft Metro Campus, Kandy</p>
+  </div>
+</section>
+
+<section>
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Networking</dt><dd>TCP/IP, VLANs and inter-VLAN routing, OSPFv2, NAT/PAT, ACLs, IPSec VPN, QoS/MQC</dd>
+    <dt>Security</dt><dd>Palo Alto NGFW (zones, security policy, SSL inspection), Cisco ASA 5506-X, zone-based firewall, IDS/IPS, AAA, cryptography</dd>
+    <dt>Cloud &amp; IoT</dt><dd>AWS (VPC, site-to-site VPN, security groups), MQTT (HiveMQ Cloud), Node-RED, InfluxDB v2, Grafana, ESP32, Cloudflare Tunnel</dd>
+    <dt>Tools</dt><dd>Python (Flask, Scapy, scikit-learn), Wireshark, Kali Linux, Nmap, Cisco Packet Tracer, VMware Workstation</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="entry-head"><h3>AI-Powered Predictive Threat Intelligence Platform <span class="sub">· Final-year dissertation</span></h3></div>
+    <p class="tags">Machine learning · IDS/IPS · WAF · Threat intelligence</p>
+    <ul>
+      <li>Built a real-time threat detection and prevention platform for banking and IT environments, using Scapy packet capture and a Gradient Boosting classifier.</li>
+      <li>Integrated WAF middleware, automated IPS blocking, multi-channel alerting, SIEM export and a live Flask-SocketIO dashboard.</li>
+      <li>Reviewed the code for security before publishing it: removed the hard-coded admin password, restricted the live feed to authenticated users and limited cross-origin access.</li>
+    </ul>
+    <p class="meta"><b>Stack</b>Python, Flask-SocketIO, Scapy, scikit-learn, SQLite</p>
+    <p class="meta"><b>Code</b><a href="https://github.com/shamilmohamed-net/threat-intelligence-platform">github.com/shamilmohamed-net/threat-intelligence-platform</a></p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>Smart Power Management System <span class="sub">· IoT group project, group leader</span></h3></div>
+    <p class="tags">IoT · MQTT · Cloud monitoring · Alerting</p>
+    <ul>
+      <li>Led a team of five to build an ESP32-based power monitoring system with cloud MQTT messaging, time-series storage and real-time dashboards.</li>
+      <li>Implemented automated Telegram alerts and delivered the report, viva guide, presentation and logbook.</li>
+    </ul>
+    <p class="meta"><b>Stack</b>ESP32 (Wokwi), HiveMQ Cloud, Node-RED, InfluxDB v2, Grafana, Telegram Bot API</p>
+    <p class="meta"><b>Code</b><a href="https://github.com/shamilmohamed-net/iot-smart-power-management">github.com/shamilmohamed-net/iot-smart-power-management</a></p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>Multi-Zone Enterprise Network Security</h3></div>
+    <p class="tags">Firewall · Zone-based firewall · VPN · Routing</p>
+    <ul>
+      <li>Designed a multi-router enterprise network with a Cisco ASA 5506-X, zone-based firewall, OSPFv2 and inter-VLAN routing.</li>
+      <li>Configured NAT/PAT, ACLs, site-to-site IPSec VPN, QoS policy maps and stateful ICMP inspection.</li>
+    </ul>
+    <p class="meta"><b>Stack</b>Cisco Packet Tracer, ASA 5506-X, ZBF, OSPFv2, IPSec VPN, NAT/PAT, ACLs, QoS</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>AWS Site-to-Site VPN Deployment</h3></div>
+    <p class="tags">Cloud infrastructure · AWS · IPSec VPN · Hybrid networking</p>
+    <ul>
+      <li>Built an encrypted IPSec site-to-site tunnel between on-premises infrastructure and an AWS VPC through a Virtual Private Gateway.</li>
+      <li>Configured the Customer Gateway, route tables and security groups for least-privilege hybrid cloud connectivity.</li>
+    </ul>
+    <p class="meta"><b>Stack</b>AWS VPC, Virtual Private Gateway, Customer Gateway, IPSec VPN, route tables, security groups</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>Cybersecurity Home Lab <span class="sub">· Personal, ongoing</span></h3></div>
+    <p class="tags">Virtualisation · Packet analysis · IDS/IPS</p>
+    <ul>
+      <li>Set up a virtualised Kali Linux lab on VMware Workstation for packet capture, traffic analysis and IDS/IPS testing.</li>
+      <li>Hosted a Flask and scikit-learn IDS/IPS dashboard with Npcap capture, published through Cloudflare Tunnel so no inbound ports are open.</li>
+    </ul>
+    <p class="meta"><b>Stack</b>Kali Linux, VMware Workstation, Wireshark, Scapy, Npcap, Flask, Cloudflare Tunnel</p>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry-head"><h3>Data Entry Assistant <span class="sub">· Asian Textiles Pvt Ltd, Kandy</span></h3><span class="when">Jan 2025 – Jul 2025</span></div>
+    <ul>
+      <li>Cross-referenced product and inventory data across internal systems daily, reducing record discrepancies and improving order-tracking accuracy.</li>
+      <li>Worked with warehouse and sales teams on shared records to cut reconciliation errors.</li>
+      <li>Compiled and verified operational data for management reporting.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><h3>Data Entry Clerk <span class="sub">· Cetrix Global Recruiting Company, Kandy</span></h3><span class="when">Mar 2024 – May 2024</span></div>
+    <ul>
+      <li>Applied strict data-security protocols to sensitive candidate information, with no confidentiality breaches.</li>
+      <li>Produced structured reports and documentation for HR and client teams, meeting daily processing targets.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="two">
+  <section>
+    <h2>Certifications</h2>
+    <div class="entry">
+      <div class="entry-head"><h3>Cisco CCNA 200-301</h3><span class="when">In preparation</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Leadership &amp; activities</h2>
+    <div class="entry">
+      <h3>Leo Club of ESU Kandy <span class="sub">· Member, Leo District 306 D9</span></h3>
+      <p>Community service projects, club activities and <span class="nowrap">district-level</span> events.</p>
+    </div>
+  </section>
+</div>
+
+<section>
+  <h2>References</h2>
+  <p>Available on request.</p>
+</section>
+
+</body>
+</html>
