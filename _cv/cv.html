@@ -52,8 +52,8 @@
   .side-item .when { margin-top: 1.5pt; font: 500 7pt var(--mono); color: var(--accent); }
 
   /* Main column */
-  main { padding: 12mm 11mm 8mm 9mm; }
-  main h2 { position: relative; } /* keeps headings in reading order with the positioned timeline items */
+  main { padding: 12mm 11mm 6mm 9mm; }
+  main h2 { position: relative; margin-top: 11pt; } /* keeps headings in reading order with the positioned timeline items */
   h1 { font-size: 25pt; font-weight: 700; line-height: 1; letter-spacing: .005em; text-transform: uppercase; }
   .role { margin-top: 5pt; font-size: 10.4pt; font-weight: 500; color: var(--accent); }
   .summary { margin-top: 8pt; font-size: 8.8pt; line-height: 1.5; color: var(--ink-2); }
@@ -73,7 +73,9 @@
   .item li::marker { color: var(--accent); font-size: .8em; }
   .stack { margin-top: 2.5pt; font: 400 6.9pt/1.45 var(--mono); color: var(--muted); }
   .stack a { color: var(--accent); }
-  .refs { color: var(--ink-2); }
+  .refs { position: relative; display: grid; grid-template-columns: max-content max-content max-content; justify-content: space-between; gap: 0 10pt; }
+  .refs h3 { font-size: 8.6pt; }
+  .refs p { font-size: 7.9pt; line-height: 1.4; color: var(--ink-2); }
   .nowrap { white-space: nowrap; }
 </style>
 </head>
@@ -134,14 +136,12 @@
     <p>Member, Leo District 306 D9. Community service projects and district-level events.</p>
   </div>
 
-  <h2>References</h2>
-  <div class="side-item"><p>Available on request.</p></div>
 </aside>
 
 <main>
   <h1>Mohamed Shamil</h1>
   <p class="role">Network Engineering Graduate | Network Security &amp; IT Support</p>
-  <p class="summary">Network engineering graduate with a BEng (Hons) in Computer Networking and Cloud Security from London Metropolitan University. Hands-on project work in secure network design, firewalls, site-to-site VPN, cloud networking and machine-learning intrusion detection. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
+  <p class="summary">BEng (Hons) Computer Networking and Cloud Security graduate from London Metropolitan University, with hands-on project work in secure network design, firewalls, site-to-site VPN, cloud networking and machine-learning intrusion detection. Seeking an entry-level or trainee role in network engineering, IT support or network security.</p>
 
   <h2>Projects</h2>
   <div class="path">
@@ -203,6 +203,13 @@
         <li>Produced structured reports and documentation for HR and client teams, meeting daily processing targets.</li>
       </ul>
     </div>
+  </div>
+
+  <h2>References</h2>
+  <div class="refs">
+    <div><h3>Mr. Dimuthu Thammitage</h3><p><a href="mailto:dimuthu@esoft.lk">dimuthu@esoft.lk</a></p><p><a href="tel:+94773785338">+94 77 378 5338</a></p></div>
+    <div><h3>Mr. Lakpriya Weerasinghe</h3><p><a href="mailto:lakpriya.weerasinghe@esoft.lk">lakpriya.weerasinghe@esoft.lk</a></p><p><a href="tel:+94772772116">+94 77 277 2116</a></p></div>
+    <div><h3>Mr. Sudesh Bandara</h3><p><a href="mailto:sudesh.bandara@esoft.lk">sudesh.bandara@esoft.lk</a></p><p><a href="tel:+94782712699">+94 78 271 2699</a></p></div>
   </div>
 </main>
 
